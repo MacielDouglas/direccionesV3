@@ -39,6 +39,7 @@ yarn-error.log*
 
 # opencode
 .opencode/
+.agents/
 
 # arquivos temporários
 scratch-test.tsx
