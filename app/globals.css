@@ -4,28 +4,31 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Hover só existe onde há ponteiro fino. No toque, quem responde é o :active. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 @theme {
+  /* Marca — laranja obrigatório; texto sobre ele é tinta, nunca branco */
   --color-brand: #ff6828;
-  --color-brand-foreground: #2a1405;
-  --color-brand-muted: #b84f1a;
+  --color-brand-foreground: #121214;
+  --color-brand-muted: #a1441a;
 
   /* Cor de destaque do módulo Reuniões (Meeting) */
   --color-meeting: #1c69d4;
-
-  --color-surface-light: #faf8f5;
-  --color-surface-dark: #161310;
-  --color-surface-subtle-light: #eee9e1;
-  --color-surface-subtle-dark: #2a2620;
-  --color-surface-elevated-light: #ffffff;
-  --color-surface-elevated-dark: #1d1a16;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-meeting-text: var(--meeting-text);
-  --font-sans: var(--font-outfit);
-  --font-mono: var(--font-inconsolata);
+  --font-sans: var(--font-plus-jakarta);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -65,88 +68,90 @@
 }
 
 :root {
-  /* Radius base generoso (14px) — cards 2xl, chips full */
-  --radius: 0.875rem;
+  /* Raio por família: controle 16, célula 20, sheet 30 */
+  --radius: 1rem;
 
-  /* Neutros quentes — off-white #faf8f5, cards branco, ação primária laranja #ff6828 */
-  --background: #faf8f5;
-  --foreground: #1d1711;
+  /* 60% — papel menta, o chão do app */
+  --background: #e2f1ee;
+  --foreground: #121214;
+
+  /* 30% — tinta: painéis, card escuro e o chão do tema escuro */
   --card: #ffffff;
-  --card-foreground: #1d1711;
+  --card-foreground: #121214;
   --popover: #ffffff;
-  --popover-foreground: #1d1711;
+  --popover-foreground: #121214;
 
-  /* Ação primária laranja Direcciones; texto sempre brand-foreground escuro */
+  /* 10% — laranja em ação e seleção, nunca em decoração */
   --primary: #ff6828;
-  --primary-foreground: #2a1405;
-  --secondary: #eee9e1;
-  --secondary-foreground: #1d1711;
-  --muted: #eee9e1;
-  --muted-foreground: #6b6357;
-  --accent: #eee9e1;
-  --accent-foreground: #1d1711;
-  --destructive: #d93535;
-  --border: #e5ded3;
-  --input: #ddd2c3;
-  --ring: #ff6828;
+  --primary-foreground: #121214;
+  --secondary: #d8e9e5;
+  --secondary-foreground: #121214;
+  --muted: #d8e9e5;
+  --muted-foreground: #57655f;
+  --accent: #d8e9e5;
+  --accent-foreground: #121214;
+  --destructive: #b9372c;
+  --border: #cfe0db;
+  --input: #c2d6d0;
+  --ring: #a1441a;
 
   --chart-1: #ff6828;
-  --chart-2: #09b6f3;
-  --chart-3: #70d44b;
-  --chart-4: #0044f3;
-  --chart-5: #e2e8f0;
+  --chart-2: #121214;
+  --chart-3: #1660c7;
+  --chart-4: #a55a07;
+  --chart-5: #57655f;
 
   --sidebar: #ffffff;
-  --sidebar-foreground: #1d1711;
+  --sidebar-foreground: #121214;
   --sidebar-primary: #ff6828;
-  --sidebar-primary-foreground: #2a1405;
-  --sidebar-accent: #eee9e1;
-  --sidebar-accent-foreground: #1d1711;
-  --sidebar-border: #e5ded3;
-  --sidebar-ring: #ff6828;
+  --sidebar-primary-foreground: #121214;
+  --sidebar-accent: #d8e9e5;
+  --sidebar-accent-foreground: #121214;
+  --sidebar-border: #cfe0db;
+  --sidebar-ring: #a1441a;
 
-  /* Texto/acento azul Meeting sobre fundos claros (contraste sobre #faf8f5 ≈ 5.2:1) */
-  --meeting-text: #1c69d4;
+  /* Azul Meeting sobre menta (contraste ≈ 5.1:1) */
+  --meeting-text: #1660c7;
 }
 
 .dark {
-  --background: #161310;
-  --foreground: #f2ede4;
-  --card: #1f1b17;
-  --card-foreground: #f2ede4;
-  --popover: #1f1b17;
-  --popover-foreground: #f2ede4;
+  --background: #121214;
+  --foreground: #e2f1ee;
+  --card: #1c1c1f;
+  --card-foreground: #e2f1ee;
+  --popover: #1c1c1f;
+  --popover-foreground: #e2f1ee;
 
   --primary: #ff6828;
-  --primary-foreground: #2a1405;
-  --secondary: #2a2620;
-  --secondary-foreground: #f2ede4;
-  --muted: #2a2620;
-  --muted-foreground: #a49a8d;
-  --accent: #2a2620;
-  --accent-foreground: #f2ede4;
-  --destructive: #f05b5b;
-  --border: rgb(255 255 255 / 0.12);
-  --input: rgb(255 255 255 / 0.18);
-  --ring: #ff6828;
+  --primary-foreground: #121214;
+  --secondary: #232327;
+  --secondary-foreground: #e2f1ee;
+  --muted: #232327;
+  --muted-foreground: #96a8a2;
+  --accent: #232327;
+  --accent-foreground: #e2f1ee;
+  --destructive: #f06a5e;
+  --border: rgb(226 241 238 / 0.14);
+  --input: rgb(226 241 238 / 0.2);
+  --ring: #ff8a52;
 
   --chart-1: #ff6828;
-  --chart-2: #09b6f3;
-  --chart-3: #70d44b;
-  --chart-4: #a78bfa;
-  --chart-5: #e2e8f0;
+  --chart-2: #e2f1ee;
+  --chart-3: #7fb8f2;
+  --chart-4: #e9b062;
+  --chart-5: #96a8a2;
 
-  --sidebar: #1f1b17;
-  --sidebar-foreground: #f2ede4;
+  --sidebar: #1c1c1f;
+  --sidebar-foreground: #e2f1ee;
   --sidebar-primary: #ff6828;
-  --sidebar-primary-foreground: #2a1405;
-  --sidebar-accent: #2a2620;
-  --sidebar-accent-foreground: #f2ede4;
-  --sidebar-border: rgb(255 255 255 / 0.12);
-  --sidebar-ring: #ff6828;
+  --sidebar-primary-foreground: #121214;
+  --sidebar-accent: #232327;
+  --sidebar-accent-foreground: #e2f1ee;
+  --sidebar-border: rgb(226 241 238 / 0.14);
+  --sidebar-ring: #ff8a52;
 
-  /* Azul Meeting clareado para texto sobre fundos escuros (contraste ≈ 6.9:1 sobre #161310) */
-  --meeting-text: #7ab5f0;
+  /* Azul Meeting clareado para texto sobre tinta (contraste ≈ 7:1) */
+  --meeting-text: #7fb8f2;
 }
 
 /* Footer — adapta ao tema, neutro quente */
@@ -159,7 +164,42 @@
 }
 
 .footer-fixed a:hover {
-  color: #ff6828;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Feedback de pressão e números que não deslocam layout */
+@layer components {
+  .press {
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .press:active {
+    transform: scale(0.97);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel-rise {
+    animation: panel-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes panel-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 @layer base {
@@ -174,6 +214,24 @@
     scroll-behavior: smooth;
     /* Âncora não esconde atrás do header sticky (4rem + safe-area) */
     scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px));
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--ring);
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
   }
 
   body {

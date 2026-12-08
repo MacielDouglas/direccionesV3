@@ -131,6 +131,12 @@ const es: I18nDictionary = {
     loginError: "No se pudo ingresar. Verifica la conexión e inténtalo de nuevo.",
     chooseLanguage: "Elige tu idioma",
     demoButton: "Explorar demo sin cuenta",
+    eyebrow: "Trabajo de campo",
+    accessLabel: "Acceso",
+    secureLabel: "Seguro",
+    panelFootLead: "Tarjetas, direcciones y levantamiento",
+    panelFootText: "— el trabajo de tu organización en un solo lugar.",
+    offlineNote: "Instálala y úsala en campo, incluso sin conexión",
   },
   demo: {
     badge: "Demostración",

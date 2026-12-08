@@ -1,0 +1,16 @@
+<svg width="108" height="108" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fundo quadrado arredondado (tile) - menta -->
+  <rect width="108" height="108" rx="22" fill="#E2F1EE"/>
+  
+  <!-- Letra D centralizada em tinta -->
+  <g transform="translate(27, 20)">
+    <!-- D: arco + haste vertical, preenchido em tinta -->
+    <path 
+      d="M27 7C36.3726 7 44 14.6274 44 24V66C44 75.3726 36.3726 83 27 83C17.6274 83 10 75.3726 10 66V24C10 14.6274 17.6274 7 27 7ZM27 0C13.588 0 2 11.588 2 25V59C2 72.412 13.588 84 27 84C40.412 84 52 72.412 52 59V25C52 11.588 40.412 0 27 0Z"
+      fill="#121214"
+    />
+  </g>
+  
+  <!-- Círculo laranja centralizado dentro do D -->
+  <circle cx="54" cy="54" r="12" fill="#FF6828"/>
+</svg>

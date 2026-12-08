@@ -1,43 +1,44 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { getServerDictionary } from "@/lib/i18n/server";
-import Image from "next/image";
 
 export default async function LoginLoading() {
   const t = await getServerDictionary();
+
   return (
     <div
       aria-label={t.common.loadingLabels.login}
       aria-busy="true"
-      className="relative flex min-h-dvh w-full flex-col items-center justify-center bg-stone-950 px-4 pt-[max(1.5rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))]"
+      className="flex min-h-dvh w-full flex-col bg-background px-5 pt-[max(0.875rem,env(safe-area-inset-top,0px))] pb-[max(1rem,env(safe-area-inset-bottom,0px))]"
     >
-      {/* Mesmo fundo da página para não piscar claro sob a status bar */}
-      <div aria-hidden="true" className="fixed inset-0">
-        <Image
-          src="/street.webp"
-          alt=""
-          fill
-          priority
-          quality={80}
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-black/40" />
-      </div>
-
-      <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-8 rounded-3xl border border-white/10 bg-black/30 p-8 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-10">
-        <header className="flex flex-col items-center gap-5 text-center">
-          <Skeleton className="size-24 rounded-2xl bg-white/15" />
-          <div className="flex flex-col items-center gap-2">
-            <Skeleton className="h-8 w-52 bg-white/15" />
-            <Skeleton className="h-4 w-64 bg-white/15" />
-          </div>
+      <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col">
+        <header className="mt-2 flex items-center justify-between gap-3">
+          <Skeleton className="size-[52px] rounded-2xl" />
+          <Skeleton className="h-[50px] w-[108px] rounded-full" />
         </header>
 
-        <Skeleton className="h-11 w-full rounded-full bg-white/15" />
-
-        <div className="flex w-full flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:justify-center">
-          <Skeleton className="h-11 w-full rounded-full bg-white/10 sm:w-36" />
-          <Skeleton className="h-11 w-full rounded-full bg-white/10 sm:w-28" />
+        <div className="mt-10">
+          <Skeleton className="h-3 w-40" />
+          <Skeleton className="mt-3 h-[34px] w-52" />
+          <Skeleton className="mt-1 h-[42px] w-64 max-w-full" />
+          <Skeleton className="mt-4 h-4 w-56 max-w-full" />
         </div>
+
+        <div className="mt-auto mb-auto rounded-3xl bg-foreground p-[22px]">
+          <div className="mb-[18px] flex items-center justify-between gap-3">
+            <Skeleton className="h-3 w-16 bg-background/15" />
+            <Skeleton className="h-3 w-14 bg-background/15" />
+          </div>
+
+          <Skeleton className="h-[60px] w-full rounded-full bg-background/15" />
+          <Skeleton className="mt-1.5 h-[50px] w-full rounded-full bg-background/10" />
+
+          <div aria-hidden="true" className="my-4 h-px bg-background/15" />
+
+          <Skeleton className="h-3 w-full bg-background/15" />
+          <Skeleton className="mt-1.5 h-3 w-2/3 bg-background/15" />
+        </div>
+
+        <Skeleton className="mx-auto mt-4 h-3 w-52 max-w-full" />
       </div>
     </div>
   );

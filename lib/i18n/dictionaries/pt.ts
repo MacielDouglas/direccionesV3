@@ -130,6 +130,12 @@ const ptBR: I18nDictionary = {
     loginError: "Não foi possível entrar. Verifique a conexão e tente de novo.",
     chooseLanguage: "Escolha seu idioma",
     demoButton: "Explorar demonstração sem conta",
+    eyebrow: "Trabalho de campo",
+    accessLabel: "Acesso",
+    secureLabel: "Seguro",
+    panelFootLead: "Cartões, endereços e levantamento",
+    panelFootText: "— o trabalho da sua organização em um só lugar.",
+    offlineNote: "Instale e use em campo, mesmo offline",
   },
   demo: {
     badge: "Demonstração",

@@ -288,7 +288,7 @@ export function DemoApp() {
               width={28}
               height={28}
               unoptimized
-              className="rounded-lg"
+              className="rounded-[5.7px]"
               aria-hidden="true"
             />
             <span className="text-sm font-semibold tracking-tight">{t.common.appName}</span>

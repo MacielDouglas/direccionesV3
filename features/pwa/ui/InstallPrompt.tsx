@@ -210,65 +210,71 @@ export function InstallPrompt() {
   return (
     <section
       aria-label={t.pwa.installTitle}
-      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-50 rounded-2xl border bg-background p-5 shadow-xl md:left-auto md:right-6 md:w-96"
+      className="fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[430px] rounded-t-3xl border-t border-border bg-card pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] shadow-[0_-16px_44px_-18px_rgba(0,0,0,0.45)]"
     >
-      <div className="flex items-start gap-3">
-        <img
-          src="/icons/icon-192.png"
-          alt=""
-          width={52}
-          height={52}
-          className="size-[52px] shrink-0 rounded-xl"
-        />
-        <div className="min-w-0">
-          <p className="text-base font-semibold leading-snug">{t.pwa.installTitle}</p>
-          <p className="mt-1 text-sm leading-snug text-muted-foreground">
-            {t.pwa.installDescription}
-          </p>
+      <span aria-hidden="true" className="mx-auto mb-4 block h-1 w-10 rounded-full bg-border" />
+
+      <div className="px-5">
+        <div className="flex items-start gap-3">
+          <img
+            src="/icons/icon-192.png"
+            alt=""
+            width={52}
+            height={52}
+            className="size-12 shrink-0 rounded-2xl ring-1 ring-border"
+          />
+          <div className="min-w-0">
+            <p className="text-[17px] font-bold leading-[1.2] tracking-[-0.02em]">
+              {t.pwa.installTitle}
+            </p>
+            <p className="mt-1 text-[13px] font-medium leading-[1.4] text-muted-foreground">
+              {t.pwa.installDescription}
+            </p>
+          </div>
         </div>
-      </div>
 
-      {hint && (
-        <p className="mt-3 rounded-lg bg-muted px-3 py-2 text-xs leading-relaxed text-muted-foreground">
-          {hint}
-        </p>
-      )}
+        {hint && (
+          <p className="mt-3 rounded-2xl bg-muted px-3 py-2.5 text-[12px] font-medium leading-relaxed text-muted-foreground">
+            {hint}
+          </p>
+        )}
 
-      {canInstall ? (
-        <button
-          type="button"
-          onClick={() => void handleInstall()}
-          disabled={installing}
-          className="mt-4 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-semibold text-primary-foreground transition active:scale-[0.99] disabled:opacity-70"
-        >
-          <Download className="size-5" aria-hidden="true" />
-          {installing ? t.pwa.installing : t.pwa.installNow}
-        </button>
-      ) : (
-        <button
-          type="button"
-          onClick={snooze}
-          className="mt-4 inline-flex h-14 w-full items-center justify-center rounded-xl border border-border px-4 text-base font-semibold"
-        >
-          {t.pwa.understood}
-        </button>
-      )}
+        {canInstall ? (
+          <button
+            type="button"
+            onClick={() => void handleInstall()}
+            disabled={installing}
+            className="press mt-4 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-[16px] font-bold tracking-[-0.015em] text-primary-foreground disabled:opacity-80"
+          >
+            <Download className="size-5" aria-hidden="true" />
+            {installing ? t.pwa.installing : t.pwa.installNow}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={snooze}
+            className="press mt-4 inline-flex h-14 w-full items-center justify-center rounded-full border border-border px-4 text-[16px] font-bold"
+          >
+            {t.pwa.understood}
+          </button>
+        )}
 
-      <div className="mt-2 flex items-center justify-center gap-5">
-        <button
-          type="button"
-          onClick={snooze}
-          className="inline-flex min-h-11 items-center px-2 text-xs text-muted-foreground"
-        >
-          {t.pwa.later}
-        </button>
-        <button
-          type="button"
-          onClick={neverShow}
-          className="inline-flex min-h-11 items-center px-2 text-xs text-muted-foreground"
-        >
-          {t.pwa.neverShow}
-        </button>
+        <div className="mt-1 flex items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={snooze}
+            className="press inline-flex min-h-11 items-center px-3 text-[13px] font-semibold text-muted-foreground"
+          >
+            {t.pwa.later}
+          </button>
+          <button
+            type="button"
+            onClick={neverShow}
+            className="press inline-flex min-h-11 items-center px-3 text-[13px] font-semibold text-muted-foreground"
+          >
+            {t.pwa.neverShow}
+          </button>
+        </div>
       </div>
     </section>
   );

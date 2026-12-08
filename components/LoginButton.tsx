@@ -1,9 +1,8 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { signIn } from "@/lib/auth-client";
 import { useI18n } from "@/lib/i18n/I18nProvider";
-import { Loader2 } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -51,22 +50,28 @@ export default function LoginButton() {
   };
 
   return (
-    <Button
+    <button
+      type="button"
       onClick={() => handleClick()}
-      className="h-11 w-full rounded-full border border-white/15 bg-white/10 text-base font-medium text-white backdrop-blur-md transition-colors hover:bg-white/20 focus-visible:ring-white/30"
       disabled={loading}
+      aria-busy={loading}
+      className="press flex h-[60px] w-full items-center gap-3 rounded-full bg-primary pl-2 pr-5 text-left text-[16px] font-bold tracking-[-0.015em] text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-background disabled:opacity-80"
     >
-      {loading ? (
-        <>
-          <Loader2 className="size-5 animate-spin" aria-hidden="true" />
-          {t.login.signingIn}
-        </>
-      ) : (
-        <>
-          <GoogleIcon className="size-5" />
-          {t.login.loginWithGoogle}
-        </>
+      <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white">
+        {loading ? (
+          <Loader2 className="size-5 animate-spin text-[#121214]" aria-hidden="true" />
+        ) : (
+          <GoogleIcon className="size-[22px]" />
+        )}
+      </span>
+
+      <span className="min-w-0 flex-1 truncate">
+        {loading ? t.login.signingIn : t.login.loginWithGoogle}
+      </span>
+
+      {loading ? null : (
+        <ArrowRight className="size-[18px] shrink-0 opacity-60" aria-hidden="true" />
       )}
-    </Button>
+    </button>
   );
 }

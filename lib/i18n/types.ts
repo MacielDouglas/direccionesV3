@@ -128,6 +128,12 @@ export type I18nDictionary = {
     loginError: string;
     chooseLanguage: string;
     demoButton: string;
+    eyebrow: string;
+    accessLabel: string;
+    secureLabel: string;
+    panelFootLead: string;
+    panelFootText: string;
+    offlineNote: string;
   };
   demo: {
     badge: string;

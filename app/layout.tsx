@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inconsolata, Outfit } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "@/app/globals.css";
 import { NavigationProvider } from "@/components/NavigationProvider";
 import { SchedulerErrorHandler } from "@/components/SchedulerErrorHandler";
@@ -12,17 +12,10 @@ import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { getServerDictionary, getServerLocale } from "@/lib/i18n/server";
 import { ThemeProvider } from "next-themes";
 
-const outfit = Outfit({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-outfit",
-  display: "swap",
-});
-
-const inconsolata = Inconsolata({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inconsolata",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
@@ -72,8 +65,8 @@ export const viewport: Viewport = {
   // userScalable: false, // junto com maximumScale — padrão para app-like
   viewportFit: "cover", // safe area para notch/dynamic island
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf8f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#161310" },
+    { media: "(prefers-color-scheme: light)", color: "#e2f1ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#121214" },
   ],
 };
 
@@ -95,7 +88,7 @@ export default async function RootLayout({
       </head>
       <body
         className={`
-          ${outfit.variable} ${inconsolata.variable}
+          ${jakarta.variable}
           font-sans antialiased
           overflow-x-hidden
           bg-background text-foreground

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-11T00:00:00.000Z",
+  "generatedAt": "2026-12-08T00:00:00.000Z",
   "title": "Design System: Direcciones_V3",
   "extensions": {
     "colorMeta": {
@@ -21,85 +21,187 @@
       },
       "brand-foreground": {
         "role": "on-primary",
-        "displayName": "Marrom Escuro (sobre laranja)",
-        "canonical": "#2a1405",
-        "tonalRamp": ["#1a0d02", "#2a1405", "#3d1d0a", "#52270f", "#6b3413", "#8a4520"]
+        "displayName": "Tinta sobre laranja",
+        "canonical": "#121214",
+        "tonalRamp": [
+          "#000000",
+          "#121214",
+          "#26262a",
+          "#3d3d42",
+          "#5c5c61",
+          "#8a8a90",
+          "#b8b8bd",
+          "#ffffff"
+        ]
       },
-      "background-light": {
-        "role": "neutral",
-        "displayName": "Off-white Quente",
-        "canonical": "#faf8f5",
-        "tonalRamp": ["#1a1712", "#3a352c", "#6b6357", "#a49a8d", "#d4cdc1", "#faf8f5"]
+      "brand-muted": {
+        "role": "primary-text",
+        "displayName": "Laranja de texto",
+        "canonical": "#a1441a",
+        "tonalRamp": [
+          "#4d1c07",
+          "#6f2b0d",
+          "#8a3813",
+          "#a1441a",
+          "#c25a2b",
+          "#d97b4f",
+          "#e9a47f",
+          "#f6d0bb"
+        ]
       },
-      "background-dark": {
+      "paper-light": {
         "role": "neutral",
-        "displayName": "Quase-preto Quente",
-        "canonical": "#161310",
-        "tonalRamp": ["#0a0907", "#161310", "#23201b", "#332e27", "#4a443b", "#6b6357"]
+        "displayName": "Papel menta",
+        "canonical": "#e2f1ee",
+        "tonalRamp": [
+          "#0d1a17",
+          "#14352c",
+          "#2c5f54",
+          "#5f8f84",
+          "#9dc3ba",
+          "#c9e2dc",
+          "#e2f1ee",
+          "#f3faf8"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#121214",
+        "tonalRamp": [
+          "#0a0a0b",
+          "#121214",
+          "#1c1c1f",
+          "#2a2a2e",
+          "#46464b",
+          "#6f6f74",
+          "#a3a3a8",
+          "#e2e1e0"
+        ]
+      },
+      "muted-foreground-light": {
+        "role": "neutral",
+        "displayName": "Texto secundário (claro)",
+        "canonical": "#57655f",
+        "tonalRamp": [
+          "#1b221f",
+          "#2f3a36",
+          "#46524d",
+          "#57655f",
+          "#7d8b86",
+          "#a3b0ab",
+          "#c6d2ce",
+          "#e2f1ee"
+        ]
+      },
+      "muted-foreground-dark": {
+        "role": "neutral",
+        "displayName": "Texto secundário (escuro)",
+        "canonical": "#96a8a2",
+        "tonalRamp": [
+          "#2b3532",
+          "#40504b",
+          "#5c6f69",
+          "#788b85",
+          "#96a8a2",
+          "#b4c3bf",
+          "#d0dbd8",
+          "#eef5f3"
+        ]
+      },
+      "meeting-light": {
+        "role": "secondary",
+        "displayName": "Azul Meeting (texto no claro)",
+        "canonical": "#1660c7",
+        "tonalRamp": [
+          "#06224d",
+          "#0a3470",
+          "#0f4794",
+          "#1660c7",
+          "#3d80e0",
+          "#6ea3ec",
+          "#a4c6f4",
+          "#dbe9fb"
+        ]
+      },
+      "destructive-light": {
+        "role": "tertiary",
+        "displayName": "Destrutivo (claro)",
+        "canonical": "#b9372c",
+        "tonalRamp": [
+          "#3d0f0b",
+          "#5f1711",
+          "#8a231a",
+          "#b9372c",
+          "#d95a4f",
+          "#e88980",
+          "#f2bab4",
+          "#fbe4e1"
+        ]
       },
       "map-default": {
         "role": "tertiary",
-        "displayName": "Vermelho Padrão",
+        "displayName": "Vermelho padrão / pendente",
         "canonical": "#ef4444",
         "tonalRamp": [
-          "#4c1212",
-          "#6f1d1d",
-          "#932626",
-          "#b52d2d",
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
           "#ef4444",
-          "#f26d6d",
-          "#f59797",
-          "#f9c3c3"
+          "#f87171",
+          "#fca5a5",
+          "#fecaca"
         ]
       },
       "map-selected": {
         "role": "tertiary",
-        "displayName": "Azul Seleção",
+        "displayName": "Azul seleção",
         "canonical": "#3b82f6",
         "tonalRamp": [
-          "#122a5c",
-          "#1c3f8a",
-          "#2553b8",
-          "#2f67e0",
+          "#172554",
+          "#1e3a8a",
+          "#1d4ed8",
+          "#2563eb",
           "#3b82f6",
-          "#669cf8",
-          "#94bafb",
-          "#c5dafd"
+          "#60a5fa",
+          "#93c5fd",
+          "#bfdbfe"
         ]
       },
       "map-confirmed": {
         "role": "tertiary",
-        "displayName": "Verde Confirmado",
+        "displayName": "Verde confirmado",
         "canonical": "#22c55e",
         "tonalRamp": [
-          "#0a3320",
-          "#0f4d2c",
-          "#15683a",
-          "#1b8d4b",
+          "#052e16",
+          "#14532d",
+          "#166534",
+          "#15803d",
           "#22c55e",
-          "#4ed97f",
-          "#7ceca0",
-          "#b4f5c9"
+          "#4ade80",
+          "#86efac",
+          "#bbf7d0"
         ]
       },
       "map-suggested": {
         "role": "tertiary",
-        "displayName": "Amarelo Sugerido",
+        "displayName": "Amarelo sugerido",
         "canonical": "#eab308",
         "tonalRamp": [
-          "#4d3902",
-          "#6b4f05",
-          "#8a6608",
-          "#c08f0a",
+          "#422006",
+          "#713f12",
+          "#854d0e",
+          "#a16207",
           "#eab308",
-          "#f0c43a",
-          "#f5d869",
-          "#faecae"
+          "#facc15",
+          "#fde047",
+          "#fef08a"
         ]
       },
       "map-cancelled": {
         "role": "tertiary",
-        "displayName": "Cinza Cancelado",
+        "displayName": "Cinza cancelado",
         "canonical": "#9ca3af",
         "tonalRamp": [
           "#26282c",
@@ -114,44 +216,61 @@
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Títulos hero e logo do login." },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Nome da marca e títulos de tela (42px/800)."
+      },
       "title": {
         "displayName": "Title",
-        "purpose": "Títulos de página (text-2xl semibold tracking-tight)."
+        "purpose": "Linha de abertura em tom secundário (30px/500)."
       },
-      "body": { "displayName": "Body", "purpose": "Texto principal." },
-      "label": { "displayName": "Label", "purpose": "Rótulos de campo; tab bar em text-xs." },
+      "heading": { "displayName": "Heading", "purpose": "Cabeçalho de seção (22px/700)." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido e inputs (16px/400)." },
+      "label": { "displayName": "Label", "purpose": "Ação secundária e rótulos (14px/600)." },
+      "caption": { "displayName": "Caption", "purpose": "Rodapé, metadados e notas (12px/600)." },
       "micro": {
         "displayName": "Micro",
-        "purpose": "Micro-rótulos de resumo e estado em caixa alta com tracking-widest (hero de saldo, filtros)."
-      },
-      "mono": { "displayName": "Mono", "purpose": "Contraste técnico (identificadores, dados)." }
+        "purpose": "Caixa alta espaçada: ACESSO, TRABALHO DE CAMPO (11px/700)."
+      }
     },
     "shadows": [
       {
-        "name": "ambient-weak",
-        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-        "purpose": "Repouso de cards e containers."
+        "name": "panel",
+        "value": "0 24px 60px -38px rgba(18,18,20,0.55)",
+        "purpose": "Única sombra de repouso, no painel material. Escuro: -40px e rgba(0,0,0,0.9)."
       },
       {
-        "name": "hover",
-        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1)",
-        "purpose": "Elevação no hover de cards interativos."
+        "name": "glyph-disc",
+        "value": "0 10px 22px -16px rgba(0,0,0,0.5)",
+        "purpose": "Sombra curta do tile de logo no login."
       },
       {
-        "name": "drawer",
-        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
-        "purpose": "Drawer mobile, modais nativos e bottom tab bar."
-      },
-      { "name": "marker", "value": "0 2px 6px rgba(0,0,0,0.3)", "purpose": "Pins do mapa." }
+        "name": "floating",
+        "value": "0 -16px 44px -18px rgba(0,0,0,0.45)",
+        "purpose": "Bottom sheets e camadas flutuantes."
+      }
     ],
     "motion": [
       {
-        "name": "ease-default",
-        "value": "150ms ease",
-        "purpose": "Transições de estado de componentes."
+        "name": "state",
+        "value": "150ms ease-out",
+        "purpose": "Cor, opacidade e estados de controle."
       },
-      { "name": "ease-drawer", "value": "300ms ease-out", "purpose": "Abertura do drawer mobile." }
+      {
+        "name": "press",
+        "value": "150ms cubic-bezier(0.22,1,0.36,1) → scale(0.97)",
+        "purpose": "Feedback de toque."
+      },
+      {
+        "name": "panel-rise",
+        "value": "360ms cubic-bezier(0.22,1,0.36,1)",
+        "purpose": "Entrada do painel de acesso."
+      },
+      {
+        "name": "sheet",
+        "value": "300ms ease-out",
+        "purpose": "Abertura de bottom sheet, interrompível."
+      }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -161,116 +280,113 @@
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Primary Action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Ação primária default em laranja da marca.",
-      "html": "<button class=\"ds-btn-primary\">Acción principal</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 8px 16px; border-radius: 6px; background: #ff6828; color: #2a1405; font-family: Outfit, system-ui, sans-serif; font-size: 14px; font-weight: 500; border: none; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: rgb(255 104 40 / 0.9); } .ds-btn-primary:focus-visible { outline: 3px solid rgb(255 104 40 / 0.5); outline-offset: 1px; }"
+      "description": "Pílula laranja de 60px com disco branco de glifo à esquerda.",
+      "html": "<button class=\"ds-action\"><span class=\"ds-action__disc\">G</span><span>Entrar com o Google</span></button>",
+      "css": ".ds-action { display: inline-flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 6px 20px 6px 8px; border: 0; border-radius: 9999px; background: #ff6828; color: #121214; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: -0.015em; cursor: pointer; transition: transform 150ms cubic-bezier(0.22,1,0.36,1); } .ds-action:active { transform: scale(0.97); } .ds-action__disc { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 9999px; background: #fff; }"
     },
     {
-      "name": "Destructive Button",
+      "name": "Ghost Action",
       "kind": "button",
-      "refersTo": "button-destructive",
-      "description": "Ação destrutiva (excluir, sair, limpar).",
-      "html": "<button class=\"ds-btn-destructive\">Cerrar sesión</button>",
-      "css": ".ds-btn-destructive { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 8px 16px; border-radius: 6px; background: #d93535; color: #fff; font-family: Outfit, system-ui, sans-serif; font-size: 14px; font-weight: 500; border: none; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-destructive:hover { background: rgb(217 53 53 / 0.9); } .ds-btn-destructive:focus-visible { outline: 3px solid rgb(217 53 53 / 0.5); outline-offset: 1px; }"
+      "refersTo": "button-ghost",
+      "description": "Ação secundária sobre o painel material, sem preenchimento.",
+      "html": "<button class=\"ds-ghost\">Explorar demonstração sem conta</button>",
+      "css": ".ds-ghost { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; border: 0; border-radius: 9999px; background: transparent; color: #e2f1ee; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease-out, transform 150ms cubic-bezier(0.22,1,0.36,1); } .ds-ghost:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Material Panel",
+      "kind": "card",
+      "refersTo": "panel-material",
+      "description": "Painel de tinta (menta no escuro) que concentra as decisões da tela.",
+      "html": "<section class=\"ds-panel\"><p class=\"ds-panel__micro\">ACESSO</p><p>Cartões, endereços e levantamento.</p></section>",
+      "css": ".ds-panel { border-radius: 28px; background: #121214; color: #e2f1ee; padding: 22px; box-shadow: 0 24px 60px -38px rgba(18,18,20,0.55); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; } .ds-panel__micro { margin: 0 0 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.65; } .ds-panel p { margin: 0; font-size: 12px; line-height: 1.5; opacity: 0.65; }"
+    },
+    {
+      "name": "Language Segmented",
+      "kind": "chip",
+      "refersTo": "segmented-control",
+      "description": "Seletor PT/ES de dois botões de 44px dentro de uma pílula de 50px.",
+      "html": "<fieldset class=\"ds-seg\"><button aria-pressed=\"true\">PT</button><button aria-pressed=\"false\">ES</button></fieldset>",
+      "css": ".ds-seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid #cfe0db; border-radius: 9999px; background: #fff; } .ds-seg button { min-height: 44px; min-width: 48px; padding: 0 12px; border: 0; border-radius: 9999px; background: transparent; color: #57655f; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; } .ds-seg button[aria-pressed='true'] { background: #121214; color: #e2f1ee; }"
     },
     {
       "name": "Text Input",
       "kind": "input",
       "refersTo": "input-default",
-      "description": "Campo de texto com foco laranja.",
+      "description": "Campo de 48px, raio 16px, borda hairline e foco em anel.",
       "html": "<input class=\"ds-input\" placeholder=\"Buscar dirección...\" />",
-      "css": ".ds-input { height: 36px; width: 100%; min-width: 0; border-radius: 6px; border: 1px solid #e0d9cd; background: transparent; padding: 8px 12px; font-family: Outfit, system-ui, sans-serif; font-size: 16px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); outline: none; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-input::placeholder { color: #6b6357; } .ds-input:focus-visible { border-color: #ff6828; box-shadow: 0 0 0 3px rgb(255 104 40 / 0.3); }"
-    },
-    {
-      "name": "Status Chip",
-      "kind": "chip",
-      "refersTo": "chip-status",
-      "description": "Badge-pílula de status e categorias.",
-      "html": "<span class=\"ds-chip\">Confirmada</span>",
-      "css": ".ds-chip { display: inline-flex; align-items: center; border-radius: 9999px; background: #eee9e1; padding: 2px 10px; font-family: Outfit, system-ui, sans-serif; font-size: 12px; font-weight: 500; color: #1a1712; white-space: nowrap; }"
+      "css": ".ds-input { width: 100%; min-height: 48px; border-radius: 16px; border: 1px solid #cfe0db; background: transparent; padding: 12px 14px; color: #121214; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 16px; outline: none; transition: border-color 150ms ease-out, box-shadow 150ms ease-out; } .ds-input::placeholder { color: #57655f; } .ds-input:focus-visible { border-color: #121214; box-shadow: 0 0 0 3px rgba(161,68,26,0.35); }"
     },
     {
       "name": "Surface Card",
       "kind": "card",
-      "refersTo": "card-surface",
-      "description": "Container de conteúdo com borda quente e sombra leve.",
-      "html": "<div class=\"ds-card\"><strong>Título</strong><p>Contenido del card.</p></div>",
-      "css": ".ds-card { border-radius: 16px; border: 1px solid #e5ded3; background: #ffffff; padding: 16px; font-family: Outfit, system-ui, sans-serif; color: #1a1712; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-card strong { font-size: 15px; font-weight: 600; } .ds-card p { margin: 4px 0 0; font-size: 14px; color: #6b6357; }"
-    },
-    {
-      "name": "App Header",
-      "kind": "nav",
-      "refersTo": "background-light",
-      "description": "Header claro com blur e logo sem moldura.",
-      "html": "<header class=\"ds-header\"><span class=\"ds-logo\">Direcciones</span></header>",
-      "css": ".ds-header { display: flex; align-items: center; width: 100%; height: 64px; padding: 0 16px; background: rgb(250 248 245 / 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid #e5ded3; } .ds-logo { font-family: Outfit, system-ui, sans-serif; color: #1a1712; font-size: 20px; font-weight: 600; letter-spacing: 0.02em; display: inline-flex; align-items: center; gap: 6px; }"
-    },
-    {
-      "name": "Map Marker",
-      "kind": "custom",
-      "refersTo": "map-default",
-      "description": "Pin circular de mapa com borda branca e sombra.",
-      "html": "<span class=\"ds-marker\">5</span>",
-      "css": ".ds-marker { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }"
-    },
-    {
-      "name": "Mobile Drawer Item",
-      "kind": "nav",
-      "refersTo": "card-surface",
-      "description": "Item de navegação do drawer mobile sobre superfície do tema.",
-      "html": "<a class=\"ds-drawer-item\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg> Direcciones</a>",
-      "css": ".ds-drawer-item { display: flex; align-items: center; gap: 16px; border-radius: 16px; padding: 14px 16px; color: #1a1712; font-family: Outfit, system-ui, sans-serif; font-size: 16px; font-weight: 500; text-decoration: none; transition: background-color 150ms ease, transform 150ms ease; } .ds-drawer-item:hover { background: #eee9e1; } .ds-drawer-item:active { transform: scale(0.98); } .ds-drawer-item:focus-visible { outline: 2px solid #ff6828; outline-offset: 2px; }"
+      "refersTo": "surface-card",
+      "description": "Célula de lista ou formulário: raio 20px, borda hairline, sem sombra.",
+      "html": "<article class=\"ds-card\"><strong>Título</strong><p>Conteúdo da célula.</p></article>",
+      "css": ".ds-card { border-radius: 20px; border: 1px solid #cfe0db; background: #fff; padding: 16px; color: #121214; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; } .ds-card strong { font-size: 15px; font-weight: 700; } .ds-card p { margin: 4px 0 0; font-size: 14px; color: #57655f; }"
     }
   ],
   "narrative": {
-    "northStar": "O Acento Laranja como Ação Primária em Neutros Quentes",
-    "overview": "Sistema mobile-first de estética de banco digital moderno (Nubank) com tipografia clara e respiração (estapar.com.br). Neutros quentes (off-white #faf8f5 no claro / quase-preto #161310 no escuro) e o laranja #ff6828 como marca e ação primária. Header claro com blur, bottom tab bar fixa no mobile, cards rounded-2xl com borda quente e sombra leve. Profundidade vem do contraste de superfícies. UI totalmente bilíngue (pt/es).",
+    "northStar": "Papel menta, painel de tinta e um único laranja de ação",
+    "overview": "Direção Menta: um PWA de campo com aparência de app nativo, construído com dois materiais e um sinal. No claro, o chão é papel menta #E2F1EE, o painel e o texto são tinta #121214 e o laranja #FF6828 aparece só em ação e seleção (60/30/10). No escuro os dois materiais se invertem e o laranja permanece. Tipografia única Plus Jakarta Sans, cantos macios, painéis de 28px em vez de cartões com sombra. Refatoração em andamento tela a tela: Login aprovado; shell e demais telas ainda usam o sistema anterior.",
     "keyCharacteristics": [
-      "Acento laranja #ff6828 como cor de ação primária (botões default, tab ativa, toggle, dia hoje) e foco.",
-      "Neutros quentes em fundos e bordas — nunca cinzas frios ou azulados.",
-      "Header claro com blur (bg-background/80 backdrop-blur-md), sem moldura escura fixa.",
-      "Bottom tab bar fixa no mobile (md:hidden) com 5 rotas e i18n.",
-      "Cards rounded-2xl com borda quente + shadow-xs como unidade composicional.",
-      "Text-brand-foreground (#2a1405) sobre laranja; text-white sobre laranja é proibido.",
-      "UI bilíngue pt/es via dicionários i18n (nunca misturar idiomas na mesma tela)."
+      "60/30/10 em toda tela: menta como chão, tinta como material, laranja abaixo de 10%.",
+      "O tema escuro inverte os materiais, não apenas o fundo.",
+      "Um único laranja por viewport, sempre ação ou seleção.",
+      "Texto sobre laranja é tinta #121214; branco sobre laranja é proibido para texto.",
+      "Plus Jakarta Sans como única família de interface; mono do sistema só para códigos técnicos.",
+      "Painéis de raio 28px com 22px de padding em vez de pilha de cards com sombra.",
+      "Shell nativo: header 48px, tab bar 64px + safe area, bottom sheet de topo 28px, alvos de 44px.",
+      "Skeleton com a geometria final e estados vazio, erro e offline desenhados."
     ],
     "rules": [
       {
-        "name": "The Orange Action Rule",
-        "body": "O laranja #ff6828 é reservado para ações e estados ativos. Texto sobre laranja usa --color-brand-foreground (#2a1405); text-white sobre laranja é proibido por baixo contraste.",
+        "name": "The 60/30/10 Rule",
+        "body": "O chão ocupa a maior área, o material de tinta/menta sustenta os blocos decisivos e o laranja fica abaixo de 10%. Laranja como fundo de seção é erro.",
         "section": "colors"
       },
       {
-        "name": "The Warm Neutral Rule",
-        "body": "Fundos e bordas usam neutros quentes (off-white, quase-preto com tom marrom), nunca cinzas frios ou azulados.",
+        "name": "The Inversion Rule",
+        "body": "No escuro, chão claro vira tinta e painel de tinta vira menta; o laranja não muda. O escuro não é o claro com outro fundo.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Orange Rule",
+        "body": "Laranja só em ação e seleção. Nunca em título, borda decorativa, ícone de lista ou gradiente.",
+        "section": "colors"
+      },
+      {
+        "name": "The White-on-Orange Ban",
+        "body": "Texto sobre #FF6828 é #121214 (6.5:1). Branco sobre laranja fica só no disco gráfico do glifo, nunca em texto.",
         "section": "colors"
       },
       {
         "name": "The Flat-By-Default Rule",
-        "body": "Superfícies são planas em repouso; sombra aparece como resposta de estado (hover) ou em camadas flutuantes (drawer/modal/tab bar), nunca como decoração permanente.",
+        "body": "Cards e listas não têm sombra. Sombra é resposta de estado ou camada flutuante; o painel material é a única sombra de repouso.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do usar #ff6828 como ação primária (botões default, tab ativa, toggle) e foco (--ring).",
-      "Do usar text-brand-foreground (#2a1405) sobre laranja — nunca text-white.",
-      "Do manter neutros quentes em fundos e bordas (Warm Neutral Rule).",
-      "Do usar rounded-2xl para cards e rounded-full para chips/pins.",
-      "Do usar shadow-xs em repouso e hover:shadow-md em interação (Flat-By-Default Rule).",
-      "Do aplicar font-size: 16px em inputs para evitar zoom no iOS.",
-      "Do respeitar safe-area-insets em elementos fixos.",
-      "Do manter header claro/blur sem moldura escura fixa."
+      "Do usar o papel menta #E2F1EE como chão no claro e tinta #121214 no escuro.",
+      "Do inverter o painel material no escuro (menta sobre tinta).",
+      "Do reservar #FF6828 para a ação primária e o estado ativo.",
+      "Do usar #121214 como texto sobre laranja.",
+      "Do usar raio 16 em controles, 20 em células e 28 em painéis e sheets.",
+      "Do usar Plus Jakarta Sans com tabular-nums em números.",
+      "Do garantir 44px de alvo e safe area em todo elemento fixo.",
+      "Do desenhar carregando, vazio, erro e offline antes de considerar a tela pronta."
     ],
     "donts": [
-      "Don't usar text-white sobre fundo laranja (contraste insuficiente).",
-      "Don't usar o shell escuro #0c232a como moldura fixa de header/footer.",
-      "Don't usar neutros frios/azulados em superfícies e bordas.",
-      "Don't remover o ring de foco (ring-[3px]) dos controles.",
-      "Don't usar sombras pesadas em repouso — profundidade vem de contraste de superfícies.",
-      "Don't misturar texto espanhol e português na mesma UI — sempre via dicionários i18n."
+      "Don't usar branco sobre laranja em texto.",
+      "Don't criar um terceiro material com branco ou preto: eles são pontos de contraste, não tema.",
+      "Don't usar laranja em títulos, bordas ou decoração.",
+      "Don't empilhar cards com sombra: profundidade vem do painel material.",
+      "Don't introduzir gradiente decorativo, glassmorphism ou foto full-bleed.",
+      "Don't usar mono como voz de interface.",
+      "Don't misturar português e espanhol na mesma tela — sempre via dicionários i18n.",
+      "Don't manter o app claro com o sistema no escuro: a inversão é obrigatória."
     ]
   }
 }
