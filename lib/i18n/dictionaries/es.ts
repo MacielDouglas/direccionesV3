@@ -33,6 +33,7 @@ const es: I18nDictionary = {
     mapPreviewAlt: "Vista previa del mapa",
     tapToInteract: "Tocar para interactuar",
     mapUnavailable: "Mapa no disponible. Verifica la conexión y recarga.",
+    retry: "Intentar de nuevo",
     loadingLabels: {
       home: "Cargando inicio",
       login: "Cargando inicio de sesión",
@@ -123,7 +124,7 @@ const es: I18nDictionary = {
   login: {
     title: "Iniciar sesión",
     welcome: "Bienvenido a",
-    withGoogle: "Para comenzar, inicie sesión con su cuenta Google.",
+    withGoogle: "Use su cuenta Google para entrar.",
     loginDescription: "Accede a tu cuenta de forma rápida y segura.",
     loginWithGoogle: "Continuar con Google",
     logoAlt: "Logotipo de Direcciones",

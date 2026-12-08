@@ -34,18 +34,23 @@ export function LanguageSelector({
   }
 
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
+    function handleClickOutside(event: MouseEvent | TouchEvent) {
+      const target = event.target as Node;
       if (
         dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node) &&
+        !dropdownRef.current.contains(target) &&
         buttonRef.current &&
-        !buttonRef.current.contains(event.target as Node)
+        !buttonRef.current.contains(target)
       ) {
         setOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside, { passive: true });
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+    };
   }, []);
 
   if (compact) {
@@ -70,7 +75,7 @@ export function LanguageSelector({
             role="listbox"
             aria-label={t.login.chooseLanguage}
             tabIndex={-1}
-            className="absolute right-0 top-full mt-2 z-50 min-w-[140px] rounded-2xl border border-border bg-card p-2 shadow-[0_16px_44px_-18px_rgba(0,0,0,0.45)] animate-in fade-in-0 zoom-in-95 duration-150 ease-out"
+            className="absolute right-0 top-full mt-2 z-50 min-w-[140px] rounded-2xl border border-border bg-card p-2 shadow-[0_16px_44px_-18px_rgba(0,0,0,0.45)] animate-in fade-in-0 zoom-in-95 duration-150 ease-[var(--ease-out)]"
           >
             {locales.map((l) => (
               <button

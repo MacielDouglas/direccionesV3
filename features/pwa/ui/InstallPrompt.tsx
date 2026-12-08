@@ -210,9 +210,9 @@ export function InstallPrompt() {
   return (
     <section
       aria-label={t.pwa.installTitle}
-      className="fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[430px] rounded-t-3xl border-t border-border bg-card pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] shadow-[0_-16px_44px_-18px_rgba(0,0,0,0.45)]"
+      className="sheet-rise fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[430px] rounded-t-3xl border-t border-border bg-card pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] shadow-[0_-16px_44px_-18px_rgba(0,0,0,0.45)]"
     >
-      <span aria-hidden="true" className="mx-auto mb-4 block h-1 w-10 rounded-full bg-border" />
+      <span aria-hidden="true" className="mx-auto mb-4 block h-0.5 w-10 rounded-full bg-border" />
 
       <div className="px-5">
         <div className="flex items-start gap-3">
@@ -224,10 +224,10 @@ export function InstallPrompt() {
             className="size-12 shrink-0 rounded-2xl ring-1 ring-border"
           />
           <div className="min-w-0">
-            <p className="text-[17px] font-bold leading-[1.2] tracking-[-0.02em]">
+            <p className="text-base font-bold leading-[1.2] tracking-[-0.02em]">
               {t.pwa.installTitle}
             </p>
-            <p className="mt-1 text-[13px] font-medium leading-[1.4] text-muted-foreground">
+            <p className="mt-1 text-sm font-medium leading-[1.4] text-muted-foreground">
               {t.pwa.installDescription}
             </p>
           </div>
@@ -263,14 +263,14 @@ export function InstallPrompt() {
           <button
             type="button"
             onClick={snooze}
-            className="press inline-flex min-h-11 items-center px-3 text-[13px] font-semibold text-muted-foreground"
+            className="press inline-flex min-h-11 items-center px-3 text-sm font-semibold text-muted-foreground"
           >
             {t.pwa.later}
           </button>
           <button
             type="button"
             onClick={neverShow}
-            className="press inline-flex min-h-11 items-center px-3 text-[13px] font-semibold text-muted-foreground"
+            className="press inline-flex min-h-11 items-center px-3 text-sm font-semibold text-muted-foreground"
           >
             {t.pwa.neverShow}
           </button>

@@ -35,6 +35,7 @@ export type I18nDictionary = {
     mapPreviewAlt: string;
     tapToInteract: string;
     mapUnavailable: string;
+    retry: string;
     loadingLabels: {
       home: string;
       login: string;
