@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
 import { NavigationProvider } from "@/components/NavigationProvider";
 import { SchedulerErrorHandler } from "@/components/SchedulerErrorHandler";
@@ -12,10 +12,17 @@ import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { getServerDictionary, getServerLocale } from "@/lib/i18n/server";
 import { ThemeProvider } from "next-themes";
 
-const jakarta = Plus_Jakarta_Sans({
+// Tipografia do Meeting: Geist para tudo, mono só para valores técnicos.
+// Títulos usam a pilha nativa (--font-display, definida em globals.css).
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -48,7 +55,8 @@ export const metadata: Metadata = {
   // Ícones
   icons: {
     icon: [
-      { url: "/favicon.ico" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/logo-base.svg", sizes: "any", type: "image/svg+xml" },
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
@@ -65,8 +73,8 @@ export const viewport: Viewport = {
   // userScalable: false, // junto com maximumScale — padrão para app-like
   viewportFit: "cover", // safe area para notch/dynamic island
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e2f1ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#121214" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
   ],
 };
 
@@ -88,7 +96,8 @@ export default async function RootLayout({
       </head>
       <body
         className={`
-          ${jakarta.variable}
+          ${geistSans.variable}
+          ${geistMono.variable}
           font-sans antialiased
           overflow-x-hidden
           bg-background text-foreground

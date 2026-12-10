@@ -15,6 +15,9 @@ function useIsMounted() {
   );
 }
 
+const triggerClass =
+  "relative size-11 rounded-xl text-muted-foreground hover:bg-secondary hover:text-foreground";
+
 export default function DarkModeButton() {
   const { setTheme, theme } = useTheme();
   const { t } = useI18n();
@@ -22,8 +25,8 @@ export default function DarkModeButton() {
 
   if (!isMounted) {
     return (
-      <Button variant="ghost" size="icon" aria-hidden disabled>
-        <Sun className="h-[1.2rem] w-[1.2rem] opacity-0" aria-hidden />
+      <Button variant="ghost" size="icon" aria-hidden disabled className={triggerClass}>
+        <Sun className="size-[18px] opacity-0" aria-hidden />
       </Button>
     );
   }
@@ -36,13 +39,14 @@ export default function DarkModeButton() {
       size="icon"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? t.common.themeToLight : t.common.themeToDark}
+      className={`press ${triggerClass}`}
     >
       <Sun
-        className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90 text-muted-foreground"
+        className="size-[18px] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
         aria-hidden="true"
       />
       <Moon
-        className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0 text-muted-foreground"
+        className="absolute size-[18px] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
         aria-hidden="true"
       />
     </Button>

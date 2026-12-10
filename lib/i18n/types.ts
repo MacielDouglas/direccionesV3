@@ -121,8 +121,6 @@ export type I18nDictionary = {
   login: {
     title: string;
     welcome: string;
-    withGoogle: string;
-    loginDescription: string;
     loginWithGoogle: string;
     logoAlt: string;
     signingIn: string;
@@ -130,7 +128,6 @@ export type I18nDictionary = {
     chooseLanguage: string;
     demoButton: string;
     eyebrow: string;
-    accessLabel: string;
     secureLabel: string;
     panelFootLead: string;
     panelFootText: string;

@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import { CalendarDays, CreditCard, Home, MapPin, UserRoundGroup } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
 
 interface BottomTabBarProps {
   orgSlug: string;
@@ -18,8 +17,6 @@ export function BottomTabBar({ orgSlug }: BottomTabBarProps) {
   const pathname = usePathname();
   const { vibrate } = useHaptic();
   const { t } = useI18n();
-  const [isHidden, setIsHidden] = useState(false);
-  const lastScrollY = useRef(0);
 
   // Perfil e admin saíram da barra (seguem no menu): entra Reuniões.
   const tabs: { id: string; href: string; label: string; Icon: typeof Home; accent: TabAccent }[] =
@@ -55,31 +52,6 @@ export function BottomTabBar({ orgSlug }: BottomTabBarProps) {
       },
     ];
 
-  useEffect(() => {
-    // Nas telas de admin a barra fica sempre visível: listas longas
-    // esconderiam a navegação sem pista de retorno.
-    if (pathname.includes("/admin")) {
-      setIsHidden(false);
-      return;
-    }
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const delta = currentScrollY - lastScrollY.current;
-
-      if (delta > 8 && currentScrollY > 0) {
-        setIsHidden(true);
-      } else if (delta < -8) {
-        setIsHidden(false);
-      }
-
-      lastScrollY.current = currentScrollY;
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [pathname]);
-
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/" || pathname === `/org/${orgSlug}`;
     return pathname.startsWith(`/org/${orgSlug}${href}`);
@@ -88,10 +60,7 @@ export function BottomTabBar({ orgSlug }: BottomTabBarProps) {
   return (
     <nav
       aria-label={t.header.mainMenu}
-      className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur-md text-foreground transition-transform duration-500 ease-in-out md:hidden",
-        isHidden && "translate-y-full",
-      )}
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur-xl md:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
       <ul className="mx-auto flex h-16 max-w-md items-stretch justify-around px-2">
@@ -106,20 +75,20 @@ export function BottomTabBar({ orgSlug }: BottomTabBarProps) {
                 onClick={() => vibrate("light")}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-xl px-1 transition-colors",
-                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-                  active
-                    ? meeting
-                      ? "text-meeting-text"
-                      : "text-brand"
-                    : "text-muted-foreground hover:text-foreground",
+                  "press flex h-full w-full flex-col items-center justify-center gap-1 rounded-xl px-1 transition-colors",
+                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  active ? (meeting ? "text-meeting-text" : "text-brand") : "text-muted-foreground",
                 )}
               >
-                <Icon
-                  className={cn("size-5 transition-transform", active && "scale-110 stroke-[2.5]")}
-                  aria-hidden="true"
-                />
-                <span className="max-w-full truncate px-0.5 text-xs font-medium leading-none">
+                <span
+                  className={cn(
+                    "grid place-items-center rounded-lg p-1.5 transition-colors",
+                    active && "bg-secondary",
+                  )}
+                >
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <span className="max-w-full truncate px-0.5 text-[11px] font-medium leading-none">
                   {label}
                 </span>
               </Link>

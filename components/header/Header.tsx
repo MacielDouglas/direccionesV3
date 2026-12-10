@@ -3,7 +3,8 @@ import { OfflinePill } from "@/features/pwa/ui/OfflinePill";
 import { getServerDictionary } from "@/lib/i18n/server";
 import type { Session } from "better-auth";
 import type { Organization } from "better-auth/plugins";
-import { Compass } from "lucide-react";
+import Image from "next/image";
+import DarkModeButton from "../ui/DarkModeButton";
 import { NavLink } from "../ui/NavLink";
 import MobileHeader from "./MobileHeader";
 
@@ -13,10 +14,6 @@ interface HeaderProps {
   organization: Organization | null;
   isSuperUser?: boolean;
   hasPerson?: boolean;
-}
-
-function AppIcon() {
-  return <Compass className="size-6 text-brand" aria-hidden="true" />;
 }
 
 export default async function Header({
@@ -30,42 +27,53 @@ export default async function Header({
   const showControls = Boolean(organization?.slug) || isSuperUser || hasPerson;
 
   return (
-    // Padrão app nativo: gruda no topo do viewport (top-0) e o próprio
-    // header pinta a safe-area (notch/dynamic island/câmera Android) com o
-    // mesmo fundo — sem deslocar o fluxo nem somar inset duplo.
-    // Fundo quase opaco como fallback; o blur entra só onde backdrop-filter
-    // existe, evitando o "fantasma" de conteúdo atrás do header no iOS.
     <header
-      className="sticky top-0 z-30 w-full border-b border-border/60 bg-background/95 shadow-[0_1px_3px_rgba(0,0,0,0.05)] supports-[backdrop-filter]:bg-background/85 supports-[backdrop-filter]:backdrop-blur-xl"
+      className="sticky top-0 z-30 w-full border-b border-border bg-background/90 backdrop-blur-xl"
       style={{
         paddingTop: "env(safe-area-inset-top, 0px)",
         paddingLeft: "env(safe-area-inset-left, 0px)",
         paddingRight: "env(safe-area-inset-right, 0px)",
       }}
     >
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 md:h-20 md:px-8">
-        <div className="flex min-w-0 items-center gap-2.5">
-          {showControls ? (
-            <NavLink
-              href="/"
-              className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              aria-label={t.header.goToHome}
-            >
-              <AppIcon />
-            </NavLink>
-          ) : (
-            <AppIcon />
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 md:px-8">
+        <NavLink
+          href="/"
+          label={t.header.goToHome}
+          className="press grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl shadow-sm ring-1 ring-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:ring-white/10"
+        >
+          <Image
+            src="/Logo.svg"
+            alt=""
+            width={44}
+            height={44}
+            unoptimized
+            priority
+            className="size-full"
+          />
+        </NavLink>
+
+        <div className="flex min-w-0 flex-col">
+          <p className="truncate font-display text-xl font-semibold leading-none tracking-tight">
+            {t.common.appName}
+          </p>
+          {organization?.name && (
+            <p className="mt-1 max-w-40 truncate text-xs leading-none text-muted-foreground sm:max-w-56">
+              {organization.name}
+            </p>
           )}
-          <OfflinePill />
         </div>
 
-        {showControls && (
-          <MobileHeader
-            role={role ?? null}
-            orgSlug={organization?.slug}
-            sessionExpiresAt={session.expiresAt}
-          />
-        )}
+        <div className="ml-auto flex shrink-0 items-center gap-1">
+          <OfflinePill />
+          <DarkModeButton />
+          {showControls && (
+            <MobileHeader
+              role={role ?? null}
+              orgSlug={organization?.slug}
+              sessionExpiresAt={session.expiresAt}
+            />
+          )}
+        </div>
       </div>
     </header>
   );

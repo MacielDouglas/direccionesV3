@@ -12,7 +12,8 @@
       "public/workbox-*.js",
       "public/worker-*.js",
       "public/swe-worker-*.js",
-      "public/fallback-*.js"
+      "public/fallback-*.js",
+      ".github/modernize"
     ],
     "ignoreUnknown": true
   },

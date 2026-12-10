@@ -1,6 +1,6 @@
 import { getServerDictionary } from "@/lib/i18n/server";
 import type { Organization } from "better-auth/plugins";
-import { Compass } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 interface FooterProps {
@@ -14,34 +14,43 @@ export default async function Footer({ organization }: FooterProps) {
 
   return (
     <footer
-      className="footer-fixed mt-auto w-full border-t border-white/10"
+      className="footer-fixed mt-auto w-full"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
-      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 md:pb-16">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          {/* Brand */}
-          <div className="text-center lg:text-left">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 md:px-8">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
             <Link
               href="/"
               aria-label={`${t.common.appName} — ${t.footer.tagline}`}
-              className="inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="press inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              <Compass className="size-5 text-brand" aria-hidden="true" />
-              <span className="text-lg font-medium uppercase">{t.common.appName}</span>
+              <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-lg ring-1 ring-border">
+                <Image
+                  src="/Logo.svg"
+                  alt=""
+                  width={32}
+                  height={32}
+                  unoptimized
+                  className="size-full"
+                />
+              </span>
+              <span className="font-display text-base font-semibold tracking-tight text-foreground">
+                {t.common.appName}
+              </span>
             </Link>
 
-            <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground lg:mx-0">
+            <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {t.footer.tagline}
             </p>
           </div>
 
-          {/* Navigation */}
           <nav aria-label={t.footer.terms}>
-            <ul className="flex flex-col items-center gap-4 text-sm sm:flex-row sm:gap-6 lg:justify-end">
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
               <li>
                 <Link
                   href="/"
-                  className="text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="press rounded-md py-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   {t.common.appName}
                 </Link>
@@ -50,7 +59,7 @@ export default async function Footer({ organization }: FooterProps) {
                 <li>
                   <Link
                     href={`/org/${organization.slug}/user`}
-                    className="text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    className="press rounded-md py-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     {t.footer.profile}
                   </Link>
@@ -59,7 +68,7 @@ export default async function Footer({ organization }: FooterProps) {
               <li>
                 <Link
                   href="/condition"
-                  className="text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="press rounded-md py-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   {t.footer.terms}
                 </Link>
@@ -68,9 +77,8 @@ export default async function Footer({ organization }: FooterProps) {
           </nav>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-8 border-t border-border pt-5">
-          <p className="text-center text-xs text-muted-foreground lg:text-right">
+        <div className="flex flex-col gap-1 border-t border-border pt-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>
             © {currentYear} {t.footer.copyright}
           </p>
         </div>

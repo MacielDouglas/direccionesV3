@@ -33,7 +33,6 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
   const { vibrate } = useHaptic();
 
   const navigation = orgSlug && role ? getNavigationByRole(navigationMenu, role) : [];
-  // Home sempre primeiro e sem duplicar (a lista já contém o item "home").
   const homeItem: NavigationItem = navigation.find((item) => item.id === "home") ?? {
     id: "home",
     name: "home",
@@ -42,26 +41,20 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
     icon: Home,
   };
   const restItems = navigation.filter((item) => item.id !== "home");
+
   const closeMenu = useCallback(() => {
-    // Evita "Blocked aria-hidden..." e também evita TypeError do scheduler (startTime)
-    // ao não fazer blur/focus síncrono dentro do mesmo tick do setState.
-    // O foco é devolvido de forma assíncrona após o commit.
     const active = document.activeElement as HTMLElement | null;
     const isInsideDrawer = !!active && !!drawerRef.current?.contains(active);
     const isOverlay = !!active && active.tagName === "BUTTON" && active.classList.contains("fixed");
     const shouldRestoreFocus = !!active && (isInsideDrawer || isOverlay);
 
-    // Atualiza estado primeiro; o DOM `inert`/`aria-hidden` será aplicado no próximo commit
     setIsMenuOpen(false);
 
     if (shouldRestoreFocus) {
-      // Deferir para fora do ciclo do scheduler do React 19 (evita leitura de task.startTime undefined)
-      // Usa queueMicrotask quando disponível, fallback para setTimeout
       const restore = () => {
         try {
           (active as HTMLElement).blur();
         } catch {}
-        // trigger pode não existir se componente desmontou
         triggerRef.current?.focus({ preventScroll: true });
       };
       if (typeof queueMicrotask === "function") {
@@ -71,12 +64,11 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
       }
     }
   }, []);
+
   const toggleMenu = useCallback(() => setIsMenuOpen((p) => !p), []);
 
-  // Garante renderização só no cliente (portal depende de document.body)
   useEffect(() => setMounted(true), []);
 
-  // inert via DOM — usa propriedade booleana quando disponível
   useEffect(() => {
     if (!drawerRef.current) return;
     const el = drawerRef.current as unknown as HTMLElement & { inert: boolean };
@@ -88,7 +80,6 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
     }
   }, [isMenuOpen]);
 
-  // Scroll lock (sem saltar a página) + ESC + focus trap
   useEffect(() => {
     if (!isMenuOpen) return;
 
@@ -136,7 +127,6 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
 
   return (
     <>
-      {/* Botão abrir — no Header */}
       <Button
         ref={triggerRef}
         variant="ghost"
@@ -148,7 +138,7 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
         aria-label={t.header.menu}
         aria-expanded={isMenuOpen}
         aria-controls="mobile-menu"
-        className="h-11 w-11 rounded-xl text-foreground hover:bg-accent active:scale-95"
+        className="press h-11 w-11 rounded-xl text-muted-foreground transition-colors hover:text-foreground"
       >
         <Menu className="h-5 w-5" aria-hidden="true" />
       </Button>
@@ -156,7 +146,6 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
       {mounted &&
         createPortal(
           <>
-            {/* Overlay — fora do header para blur/stacking corretos */}
             <button
               type="button"
               aria-label={t.header.closeMenu}
@@ -172,9 +161,6 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
               `}
             />
 
-            {/* Drawer — <dialog> com `open` inline (sem showModal/top layer):
-                o Safari iOS não pinta itens intermediários no top layer
-                (bug WebKit), então o drawer vive no fluxo normal do DOM */}
             <dialog
               ref={drawerRef}
               open
@@ -186,26 +172,24 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
                 m-0 max-w-none
                 flex flex-col
                 w-[min(100vw,22rem)]
-                border-l border-border bg-background p-0 text-foreground
+                rounded-l-2xl border-l border-border bg-background p-0 text-foreground
                 shadow-2xl
-                transition-transform duration-300 ease-out
+                transition-transform duration-300 ease-[var(--ease-drawer)]
                 will-change-transform
                 ${isMenuOpen ? "translate-x-0" : "translate-x-full"}
               `}
               style={{
-                // max() garante respiro mínimo onde env() = 0 (desktop/Android sem recorte)
                 paddingTop: "max(0.75rem, env(safe-area-inset-top, 0px))",
                 paddingBottom: "max(0.75rem, env(safe-area-inset-bottom, 0px))",
                 paddingRight: "env(safe-area-inset-right, 0px)",
               }}
             >
-              {/* Header */}
-              <div className="flex shrink-0 items-center justify-between px-5 pb-3 pt-4">
-                <div>
-                  <p className="text-xs font-light uppercase tracking-widest text-muted-foreground">
-                    {t.header.menu}
-                  </p>
-                  <h2 className="mt-0.5 text-xl font-semibold">{t.header.navigation}</h2>
+              <div className="flex shrink-0 items-center justify-between gap-3 px-5 pb-3 pt-4">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-muted-foreground">{t.header.menu}</p>
+                  <h2 className="mt-0.5 truncate font-display text-xl font-semibold tracking-tight">
+                    {t.header.navigation}
+                  </h2>
                 </div>
 
                 <Button
@@ -213,13 +197,12 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
                   size="icon"
                   onClick={closeMenu}
                   aria-label={t.header.closeMenu}
-                  className="h-11 w-11 rounded-xl text-foreground hover:bg-accent active:scale-95"
+                  className="press h-11 w-11 shrink-0 rounded-xl text-muted-foreground hover:text-foreground"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </Button>
               </div>
 
-              {/* Atalhos — tema e sessão, logo abaixo do título */}
               <div className="flex shrink-0 items-center justify-between px-5 pb-3">
                 <DarkModeButton />
                 {sessionExpiresAt && <SessionTimer expiresAt={sessionExpiresAt} />}
@@ -227,7 +210,6 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
 
               <div className="mx-5 h-px bg-border" aria-hidden="true" />
 
-              {/* Nav */}
               <nav
                 aria-label={t.header.mainMenu}
                 className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-2"
@@ -249,11 +231,13 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
                 </ul>
               </nav>
 
-              {/* Rodapé fixo: idioma + sair sempre visíveis, acima da safe-area */}
-              <div className="shrink-0 border-t border-border bg-background px-5 pt-4">
+              <div
+                className="shrink-0 border-t border-border bg-background px-5 pt-4"
+                style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom, 0px))" }}
+              >
                 <div className="flex flex-col gap-3">
                   <LanguageSelector />
-                  <LogoutButton className="min-h-11" />
+                  <LogoutButton className="press min-h-11" />
                 </div>
               </div>
             </dialog>

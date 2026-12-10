@@ -33,29 +33,23 @@ export default function MenuItem({ item, orgSlug, onSelect }: Props) {
       onClick={onSelect}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex min-h-12 items-center gap-3 rounded-2xl px-3 py-2",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+        "flex min-h-12 items-center gap-3 rounded-xl px-3 py-2.5 text-base font-medium transition-colors",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         active
           ? meeting
-            ? "bg-meeting/10 font-semibold"
-            : "bg-brand/10 font-semibold"
-          : "hover:bg-accent",
+            ? "bg-meeting/10 text-foreground"
+            : "bg-secondary text-foreground"
+          : "text-muted-foreground hover:bg-secondary hover:text-foreground",
       )}
     >
-      <span
-        aria-hidden
+      <Icon
         className={cn(
-          "grid size-10 shrink-0 place-items-center rounded-xl transition-colors",
-          active
-            ? meeting
-              ? "bg-meeting text-white"
-              : "bg-brand text-brand-foreground"
-            : "bg-muted text-muted-foreground",
+          "size-[18px] shrink-0",
+          active && (meeting ? "text-meeting-text" : "text-brand"),
         )}
-      >
-        <Icon className="size-5" />
-      </span>
-      <span className="min-w-0 flex-1 truncate text-base">{label}</span>
+        aria-hidden
+      />
+      <span className="min-w-0 flex-1 truncate">{label}</span>
     </NavLink>
   );
 }

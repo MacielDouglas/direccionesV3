@@ -122,9 +122,7 @@ const ptBR: I18nDictionary = {
   },
   login: {
     title: "Entrar",
-    welcome: "Bem-vindo ao",
-    withGoogle: "Use sua conta Google para entrar.",
-    loginDescription: "Acesse sua conta de forma rápida e segura.",
+    welcome: "Organiza endereços, cartões e visitas em um só lugar.",
     loginWithGoogle: "Entrar com o Google",
     logoAlt: "Logotipo do Direcciones",
     signingIn: "Entrando...",
@@ -132,7 +130,6 @@ const ptBR: I18nDictionary = {
     chooseLanguage: "Escolha seu idioma",
     demoButton: "Explorar demonstração sem conta",
     eyebrow: "Trabalho de campo",
-    accessLabel: "Acesso",
     secureLabel: "Seguro",
     panelFootLead: "Cartões, endereços e levantamento",
     panelFootText: "— o trabalho da sua organização em um só lugar.",

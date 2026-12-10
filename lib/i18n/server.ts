@@ -1,12 +1,16 @@
 import { getUserLanguage } from "@/server/users";
 import { cookies, headers } from "next/headers";
-import { LOCALE_COOKIE_NAME } from "./I18nProvider";
+import { LOCALE_COOKIE_NAME } from "./constants";
 import { dictionaries } from "./dictionaries";
 import type { I18nDictionary, Locale } from "./types";
 
 const ACCEPT_LANGUAGE_REGEX = /^(pt|es)(?:[-_]|$)/i;
 
-export function resolveLocale(preferred: Locale, acceptLanguage?: string): Locale {
+/** `preferred` explícito (cookie/banco) vence; sem preferência, o Accept-Language decide. */
+export function resolveLocale(
+  preferred: Locale | null | undefined,
+  acceptLanguage?: string,
+): Locale {
   if (preferred === "pt" || preferred === "es") return preferred;
   if (acceptLanguage && ACCEPT_LANGUAGE_REGEX.test(acceptLanguage)) {
     const detected = acceptLanguage.slice(0, 2).toLowerCase();
@@ -32,7 +36,7 @@ export async function getServerLocale(): Promise<Locale> {
   if (fromDb) return fromDb;
 
   const acceptLanguage = (await headers()).get("accept-language");
-  return resolveLocale("pt", acceptLanguage ?? undefined);
+  return resolveLocale(null, acceptLanguage ?? undefined);
 }
 
 export async function getServerDictionary(): Promise<I18nDictionary> {

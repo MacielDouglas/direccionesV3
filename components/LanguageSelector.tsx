@@ -6,9 +6,8 @@ import { localeLabels } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/types";
 import { cn } from "@/lib/utils";
 import { updateUserLanguageAction } from "@/server/users/user.action";
-import { Check } from "lucide-react";
+import { Check, Languages } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { IoLanguageOutline } from "react-icons/io5";
 
 export function LanguageSelector({
   className,
@@ -31,6 +30,8 @@ export function LanguageSelector({
       /* persistência no banco é best-effort — cookie/localStorage seguem valendo */
     });
     setOpen(false);
+    // o botão da opção é desmontado com o dropdown; sem isto o foco cairia no body
+    buttonRef.current?.focus();
   }
 
   useEffect(() => {
@@ -55,7 +56,23 @@ export function LanguageSelector({
 
   if (compact) {
     return (
-      <div className={cn("relative inline-flex", className)}>
+      <div
+        className={cn("relative inline-flex", className)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && open) {
+            event.stopPropagation();
+            setOpen(false);
+            buttonRef.current?.focus();
+          }
+        }}
+        onBlur={(event) => {
+          // foco saiu do controle inteiro (gatilho + dropdown) → fecha o painel;
+          // sem isto, Tab para fora deixaria o listbox aberto e órfão do foco
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setOpen(false);
+          }
+        }}
+      >
         <button
           ref={buttonRef}
           type="button"
@@ -63,9 +80,9 @@ export function LanguageSelector({
           aria-expanded={open}
           aria-label={t.login.chooseLanguage}
           onClick={() => setOpen((o) => !o)}
-          className="press inline-flex h-11 w-11 items-center justify-center rounded-full bg-card border border-border text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="press inline-flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <IoLanguageOutline className="size-5" aria-hidden="true" />
+          <Languages className="size-5" aria-hidden="true" />
         </button>
 
         {open && (
@@ -75,7 +92,7 @@ export function LanguageSelector({
             role="listbox"
             aria-label={t.login.chooseLanguage}
             tabIndex={-1}
-            className="absolute right-0 top-full mt-2 z-50 min-w-[140px] rounded-2xl border border-border bg-card p-2 shadow-[0_16px_44px_-18px_rgba(0,0,0,0.45)] animate-in fade-in-0 zoom-in-95 duration-150 ease-[var(--ease-out)]"
+            className="absolute right-0 top-full mt-2 z-50 min-w-[150px] rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 duration-150 ease-[var(--ease-out)]"
           >
             {locales.map((l) => (
               <button
@@ -86,7 +103,7 @@ export function LanguageSelector({
                 aria-selected={locale === l}
                 onClick={() => handleChangeLanguage(l)}
                 className={cn(
-                  "press flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14px] font-medium transition-colors",
+                  "press flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors",
                   locale === l
                     ? "bg-secondary text-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -107,7 +124,7 @@ export function LanguageSelector({
   return (
     <div className={cn("flex flex-col gap-2", className)}>
       <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-        <IoLanguageOutline className="size-3.5" aria-hidden="true" />
+        <Languages className="size-3.5" aria-hidden="true" />
         {t.user.languagePreference}
       </span>
       <div className="inline-flex w-fit rounded-full border border-border bg-card p-1 shadow-xs">

@@ -1,20 +1,24 @@
-"use client";
-
 import { LanguageSelector } from "@/components/LanguageSelector";
-import { useI18n } from "@/lib/i18n/I18nProvider";
-import { Lock, Smartphone, Sparkles } from "lucide-react";
+import LoginButton from "@/components/LoginButton";
+import { getServerDictionary } from "@/lib/i18n/server";
+import { Smartphone, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import LoginButton from "./LoginButton";
 
-export function LoginCard() {
-  const { t } = useI18n();
+export async function LoginCard() {
+  const t = await getServerDictionary();
 
   return (
-    <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col">
-      <header className="mt-2 flex items-center justify-between gap-3">
-        <span className="entrance-logo grid size-[52px] shrink-0 place-items-center overflow-hidden rounded-[10.5px] shadow-[0_10px_22px_-16px_rgba(0,0,0,0.5)] ring-1 ring-border">
+    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-[max(1rem,env(safe-area-inset-top,0px))] pb-[max(1rem,env(safe-area-inset-bottom,0px))]">
+      {/* Ajuste de topo — idioma fica no canto, como nas telas nativas; o dropdown abre para baixo */}
+      <div className="flex justify-end">
+        <LanguageSelector compact />
+      </div>
+
+      {/* Marca no centro óptico — o ativo é o próprio tile (raio ~24% nativo do SVG) */}
+      <div className="flex flex-1 flex-col items-center justify-center gap-10 py-6 text-center">
+        <span className="entrance-logo grid place-items-center">
           <Image
             src="/Logo.svg"
             alt={t.login.logoAlt}
@@ -22,67 +26,46 @@ export function LoginCard() {
             height={52}
             unoptimized
             priority
-            className="size-full"
+            className="size-32 sm:size-36"
           />
         </span>
 
-        <LanguageSelector compact />
-      </header>
-
-      <div className="mt-10">
-        <h1 className="entrance-fade-up text-[30px] font-medium leading-[1.12] tracking-[-0.025em] text-muted-foreground">
-          {t.login.welcome}
-          <strong className="mt-0.5 block text-[42px] font-extrabold leading-[1.02] tracking-[-0.045em] text-foreground">
+        <div className="entrance-fade-up delay-1 flex flex-col gap-2">
+          <h1 className="text-balance font-display text-4xl font-semibold leading-none tracking-[-0.02em] text-foreground sm:text-5xl">
             Direcciones
-          </strong>
-        </h1>
-
-        <p className="entrance-fade-up delay-1 mt-3.5 max-w-[27ch] text-base font-medium leading-[1.5] text-muted-foreground text-wrap-pretty">
-          {t.login.withGoogle}
-        </p>
-      </div>
-
-      <section
-        aria-label={t.login.title}
-        className="panel-rise mt-auto mb-auto rounded-3xl bg-foreground p-[22px] text-background shadow-[0_24px_60px_-38px_rgba(18,18,20,0.55)] dark:shadow-[0_24px_60px_-40px_rgba(0,0,0,0.9)]"
-      >
-        <div className="entrance-fade delay-2 mb-[18px] flex items-center justify-between gap-3">
-          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-background/85">
-            {t.login.accessLabel}
-          </span>
-
-          <span className="flex items-center gap-1.5 text-[11px] font-semibold text-background/85">
-            <Lock className="size-3" aria-hidden="true" />
-            {t.login.secureLabel}
-          </span>
+          </h1>
+          <p className="font-mono text-[13px] font-medium leading-[1.4] text-ring">
+            {t.login.eyebrow}
+          </p>
+          <p className="text-balance font-display text-lg font-medium text-muted-foreground">
+            {t.login.welcome}
+          </p>
         </div>
 
-        <Suspense
-          fallback={<div className="h-[60px] w-full animate-pulse rounded-full bg-background/15" />}
-        >
-          <LoginButton />
-        </Suspense>
+        {/* Ações na zona do polegar */}
+        <div className="flex flex-col gap-2.5">
+          <div className="entrance-fade-up delay-2">
+            <Suspense
+              fallback={<div className="h-12 w-full animate-pulse rounded-xl bg-secondary" />}
+            >
+              <LoginButton />
+            </Suspense>
+          </div>
 
-        <Link
-          href="/demo"
-          className="entrance-fade-up delay-3 press mt-1.5 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full px-4 text-[14px] font-semibold text-background hover:bg-background/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
-        >
-          <Sparkles className="size-4" aria-hidden="true" />
-          {t.login.demoButton}
-        </Link>
+          <Link
+            href="/demo"
+            className="press entrance-fade-up delay-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-secondary px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            <Sparkles className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            {t.login.demoButton}
+          </Link>
+        </div>
 
-        <div aria-hidden="true" className="entrance-fade delay-3 my-4 h-px bg-background/15" />
-
-        <p className="entrance-fade delay-4 text-[12px] font-medium leading-[1.5] text-background/75">
-          <b className="font-bold text-background">{t.login.panelFootLead}</b>{" "}
-          {t.login.panelFootText}
+        <p className="entrance-fade-up delay-4 flex items-center justify-center gap-1.5 pt-1 text-xs font-medium text-muted-foreground">
+          <Smartphone className="size-3.5 shrink-0" aria-hidden="true" />
+          {t.login.offlineNote}
         </p>
-      </section>
-
-      <p className="entrance-fade-up delay-4 mt-4 flex items-center justify-center gap-[7px] text-[12px] font-semibold text-muted-foreground">
-        <Smartphone className="size-3.5" aria-hidden="true" />
-        {t.login.offlineNote}
-      </p>
+      </div>
     </div>
   );
 }

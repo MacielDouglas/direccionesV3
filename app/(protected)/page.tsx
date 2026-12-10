@@ -3,13 +3,25 @@ import { WelcomeScreen } from "@/features/invitations/ui/screens/WelcomeScreen";
 import SuperUserPanel from "@/features/superuser/ui/SuperUserPanel";
 import { getServerDictionary } from "@/lib/i18n/server";
 import { getCurrentUser } from "@/server/users";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { redirect } from "next/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerDictionary();
   return { title: t.common.home };
 }
+
+// Welcome/organization onboarding — teclado virtual redimensiona layout
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+  ],
+};
 
 export default async function Home() {
   const data = await getCurrentUser();

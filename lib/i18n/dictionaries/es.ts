@@ -123,9 +123,7 @@ const es: I18nDictionary = {
   },
   login: {
     title: "Iniciar sesión",
-    welcome: "Bienvenido a",
-    withGoogle: "Use su cuenta Google para entrar.",
-    loginDescription: "Accede a tu cuenta de forma rápida y segura.",
+    welcome: "Organiza direcciones, tarjetas y visitas en un solo lugar.",
     loginWithGoogle: "Continuar con Google",
     logoAlt: "Logotipo de Direcciones",
     signingIn: "Ingresando…",
@@ -133,7 +131,6 @@ const es: I18nDictionary = {
     chooseLanguage: "Elige tu idioma",
     demoButton: "Explorar demo sin cuenta",
     eyebrow: "Trabajo de campo",
-    accessLabel: "Acceso",
     secureLabel: "Seguro",
     panelFootLead: "Tarjetas, direcciones y levantamiento",
     panelFootText: "— el trabajo de tu organización en un solo lugar.",

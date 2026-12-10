@@ -29,7 +29,7 @@ export default function NotFound() {
         <div className="flex flex-col items-center justify-center gap-4 pt-4 sm:flex-row">
           <Link
             href="/"
-            className="inline-flex items-center justify-center rounded-xl bg-brand px-6 py-3 font-medium text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand/90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="press inline-flex items-center justify-center rounded-xl bg-brand px-6 py-3 font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Volver al inicio
           </Link>

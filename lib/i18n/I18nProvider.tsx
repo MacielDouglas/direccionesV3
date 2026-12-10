@@ -1,11 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { LOCALE_COOKIE_NAME, LOCALE_STORAGE_KEY } from "./constants";
 import { dictionaries } from "./dictionaries";
 import type { I18nDictionary, Locale } from "./types";
-
-export const LOCALE_STORAGE_KEY = "direcciones.locale";
-export const LOCALE_COOKIE_NAME = "direcciones.locale";
 
 export function isLocale(value: string | null): value is Locale {
   return value === "pt" || value === "es";
@@ -43,17 +42,25 @@ interface I18nProviderProps {
 
 export function I18nProvider({ children, initialLocale = "pt" }: I18nProviderProps) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
+  const router = useRouter();
 
-  const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
-    try {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
-    } catch {
-      /* localStorage indisponível — idioma vale só para a sessão */
-    }
-    document.cookie = `${LOCALE_COOKIE_NAME}=${next}; path=/; max-age=31536000; samesite=lax`;
-    document.documentElement.lang = next;
-  }, []);
+  const setLocale = useCallback(
+    (next: Locale) => {
+      setLocaleState(next);
+      try {
+        window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+      } catch {
+        /* localStorage indisponível — idioma vale só para a sessão */
+      }
+      document.cookie = `${LOCALE_COOKIE_NAME}=${next}; path=/; max-age=31536000; samesite=lax`;
+      document.documentElement.lang = next;
+      // Server components leem o cookie só numa nova renderização: sem este refresh,
+      // telas com dictionary do servidor (ex.: login) ficariam no idioma anterior —
+      // a revalidatePath da server action não roda para usuário anônimo.
+      router.refresh();
+    },
+    [router],
+  );
 
   useEffect(() => {
     document.documentElement.lang = locale;
