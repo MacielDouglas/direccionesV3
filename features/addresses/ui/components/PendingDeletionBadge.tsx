@@ -27,7 +27,7 @@ export async function PendingDeletionBadge({
 
   return (
     <Link
-      href={`/org/${orgSlug}/addresses/pending-deletion`}
+      href={`/org/${orgSlug}/direcciones/addresses/pending-deletion`}
       className={buttonVariants({ variant: "destructive" })}
     >
       <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />

@@ -9,7 +9,7 @@ export const authClient = createAuthClient({
   ],
 });
 
-export const signIn = async (callbackURL = "/") => {
+export const signIn = async (callbackURL = "/hub") => {
   // ✅ aceita parâmetro
   const { data, error } = await authClient.signIn.social({
     provider: "google",

@@ -68,7 +68,7 @@ async function requireOrgOwner(organizationId: string) {
 }
 
 function revalidateMeetings(slug: string) {
-  revalidatePath(`/org/${slug}/reunioes`);
+  revalidatePath(`/org/${slug}/direcciones/reunioes`);
   revalidatePath(`/org/${slug}/admin/reunioes`);
   revalidatePath(`/org/${slug}/admin`);
 }

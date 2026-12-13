@@ -3,7 +3,7 @@
 import { useHaptic } from "@/app/hooks/useHaptic";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
-import { CalendarDays, CreditCard, Home, MapPin, UserRoundGroup } from "lucide-react";
+import { CalendarDays, CreditCard, MapPin, UserRoundGroup } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -19,43 +19,46 @@ export function BottomTabBar({ orgSlug }: BottomTabBarProps) {
   const { t } = useI18n();
 
   // Perfil e admin saíram da barra (seguem no menu): entra Reuniões.
-  const tabs: { id: string; href: string; label: string; Icon: typeof Home; accent: TabAccent }[] =
-    [
-      { id: "home", href: "/", label: t.navigation.homeLabel, Icon: Home, accent: "brand" },
-      {
-        id: "my-cards",
-        href: "/my-cards",
-        label: t.navigation.myCardsLabel,
-        Icon: CreditCard,
-        accent: "brand",
-      },
-      {
-        id: "addresses",
-        href: "/addresses",
-        label: t.navigation.addressesLabel,
-        Icon: MapPin,
-        accent: "brand",
-      },
-      {
-        id: "agenda",
-        href: "/agenda",
-        label: t.navigation.agendaLabel,
-        Icon: CalendarDays,
-        accent: "brand",
-      },
-      {
-        id: "reunioes",
-        href: "/reunioes",
-        label: t.navigation.meetingsLabel,
-        Icon: UserRoundGroup,
-        accent: "meeting",
-      },
-    ];
+  // Home ("/") redireciona para /hub — não entra na tab bar.
+  // As rotas do app Direcciones vivem sob /org/[slug]/direcciones.
+  const tabs: {
+    id: string;
+    href: string;
+    label: string;
+    Icon: typeof CreditCard;
+    accent: TabAccent;
+  }[] = [
+    {
+      id: "my-cards",
+      href: "/direcciones/my-cards",
+      label: t.navigation.myCardsLabel,
+      Icon: CreditCard,
+      accent: "brand",
+    },
+    {
+      id: "addresses",
+      href: "/direcciones/addresses",
+      label: t.navigation.addressesLabel,
+      Icon: MapPin,
+      accent: "brand",
+    },
+    {
+      id: "agenda",
+      href: "/direcciones/agenda",
+      label: t.navigation.agendaLabel,
+      Icon: CalendarDays,
+      accent: "brand",
+    },
+    {
+      id: "reunioes",
+      href: "/direcciones/reunioes",
+      label: t.navigation.meetingsLabel,
+      Icon: UserRoundGroup,
+      accent: "meeting",
+    },
+  ];
 
-  const isActive = (href: string) => {
-    if (href === "/") return pathname === "/" || pathname === `/org/${orgSlug}`;
-    return pathname.startsWith(`/org/${orgSlug}${href}`);
-  };
+  const isActive = (href: string) => pathname.startsWith(`/org/${orgSlug}${href}`);
 
   return (
     <nav

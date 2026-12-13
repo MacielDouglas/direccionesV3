@@ -32,8 +32,8 @@ function GoogleIcon({ className }: { className?: string }) {
 
 export default function LoginButton() {
   const searchParams = useSearchParams();
-  const rawNext = searchParams.get("next") ?? "/";
-  const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
+  const rawNext = searchParams.get("next") ?? "/hub";
+  const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/hub";
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const { t } = useI18n();

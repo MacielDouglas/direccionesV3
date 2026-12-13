@@ -175,7 +175,12 @@
 /* Feedback de pressão e números que não deslocam layout */
 @layer components {
   .press {
-    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 150ms ease-out,
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      border-color 150ms ease-out;
     touch-action: manipulation;
     -webkit-user-select: none;
     user-select: none;
@@ -207,6 +212,25 @@
   /* Staggered entrance animations for login/page hero */
   .entrance-fade-up {
     animation: entrance-fade-up 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Tiles do hub: pousam com deslocamento e escala, sem fill-mode à frente
+     para não travar o transform do :active depois que a entrada termina.
+     O filter entra na mesma transição para o hover ter resposta tonal. */
+  .tile-land {
+    animation: tile-land 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), filter 150ms ease-out;
+  }
+
+  @keyframes tile-land {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
 
   @keyframes entrance-fade-up {
@@ -347,6 +371,9 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      /* Sem o delay zerado, a entrada escalonada deixaria o conteúdo
+         invisível por centenas de milissegundos antes de aparecer. */
+      animation-delay: 0ms !important;
       transition-duration: 0.01ms !important;
     }
   }

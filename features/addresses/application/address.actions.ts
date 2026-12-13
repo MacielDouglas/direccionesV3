@@ -99,7 +99,7 @@ export async function requestAddressDeletionAction(
       },
     });
 
-    revalidatePath(`/org/${data.activeOrganization?.slug}/addresses`);
+    revalidatePath(`/org/${data.activeOrganization?.slug}/direcciones/addresses`);
     return {};
   } catch (err) {
     return { error: await resolveServerActionError(err) };
@@ -135,7 +135,7 @@ export async function confirmAddressDeletionAction(addressId: string) {
     }
   }
 
-  revalidatePath(`/org/${data.activeOrganization?.slug}/addresses`);
+  revalidatePath(`/org/${data.activeOrganization?.slug}/direcciones/addresses`);
 }
 
 export async function cancelAddressDeletionAction(addressId: string) {
@@ -162,5 +162,5 @@ export async function cancelAddressDeletionAction(addressId: string) {
     },
   });
 
-  revalidatePath(`/org/${data.activeOrganization?.slug}/addresses`);
+  revalidatePath(`/org/${data.activeOrganization?.slug}/direcciones/addresses`);
 }

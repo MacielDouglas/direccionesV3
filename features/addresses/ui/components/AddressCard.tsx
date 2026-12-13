@@ -55,7 +55,7 @@ export function AddressCard({ address, organizationSlug }: Props) {
 
   return (
     <Link
-      href={`/org/${organizationSlug}/addresses/${address.id}`}
+      href={`/org/${organizationSlug}/direcciones/addresses/${address.id}`}
       aria-label={`${t.addresses.details}: ${label}`}
       className="group block overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition-all hover:shadow-md active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
     >

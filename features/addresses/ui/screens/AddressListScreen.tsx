@@ -126,7 +126,7 @@ export default function AddressListScreen({ addresses, organizationSlug }: Props
       </section>
 
       <Link
-        href={`/org/${organizationSlug}/addresses/new`}
+        href={`/org/${organizationSlug}/direcciones/addresses/new`}
         className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-brand-foreground shadow-xs transition-colors hover:bg-brand/90 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         <Plus className="size-4" aria-hidden="true" />

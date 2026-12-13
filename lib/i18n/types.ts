@@ -21,6 +21,8 @@ export type I18nDictionary = {
     logoutConfirm: string;
     themeToLight: string;
     themeToDark: string;
+    theme: string;
+    themeSystem: string;
     sessionClosed: string;
     sessionCloseError: string;
     loading: string;
@@ -111,6 +113,21 @@ export type I18nDictionary = {
     offlineReadOnly: string;
     offlineWeekLocked: string;
     offlineNoData: string;
+  };
+  hub: {
+    pageTitle: string;
+    greetingMorning: string;
+    greetingAfternoon: string;
+    greetingEvening: string;
+    subtitle: string;
+    yourOrganization: string;
+    apps: string;
+    open: string;
+    soon: string;
+    descriptionDirecciones: string;
+    descriptionMeeting: string;
+    settings: string;
+    userControls: string;
   };
   footer: {
     tagline: string;
@@ -239,6 +256,7 @@ export type I18nDictionary = {
     eventsToday: string;
     cardsAddresses: string;
     goToCards: string;
+    openMeeting: string;
     nextMeeting: {
       title: string;
       partsCount: string;
@@ -925,6 +943,11 @@ export type I18nDictionary = {
   meetings: {
     title: string;
     subtitle: string;
+    appPageTitle: string;
+    appDescription: string;
+    openWeek: string;
+    backToHome: string;
+    backToHub: string;
     adminDescription: string;
     weekOf: string;
     midweekTitle: string;

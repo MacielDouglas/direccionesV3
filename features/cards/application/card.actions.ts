@@ -158,7 +158,7 @@ export async function returnCardAction(cardId: string, organizationSlug: string)
     });
 
     revalidatePath(`/org/${organizationSlug}/admin/cards`);
-    revalidatePath(`/org/${organizationSlug}/my-cards`);
+    revalidatePath(`/org/${organizationSlug}/direcciones/my-cards`);
     return { success: true };
   } catch (err) {
     return { error: await resolveServerActionError(err) };
@@ -201,7 +201,7 @@ export async function returnMyCardAction(cardId: string, organizationSlug: strin
       });
     });
 
-    revalidatePath(`/org/${organizationSlug}/my-cards`);
+    revalidatePath(`/org/${organizationSlug}/direcciones/my-cards`);
     revalidatePath(`/org/${organizationSlug}/admin/cards`);
     return { success: true };
   } catch (err) {

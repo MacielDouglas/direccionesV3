@@ -168,7 +168,7 @@ export default function AddressForm({ existingNeighborhoods, existingCities }: P
       });
 
       toast.success(t.addresses.addressCreated);
-      router.push(`/org/${organization.slug}/addresses/${newAddress.id}`);
+      router.push(`/org/${organization.slug}/direcciones/addresses/${newAddress.id}`);
     } catch (err) {
       // Upload ok mas criação falhou → remove o objeto órfão do R2
       if (imageKey) {

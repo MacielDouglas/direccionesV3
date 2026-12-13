@@ -32,7 +32,7 @@ export default async function MyCardsPage({ params }: Props) {
     <main className="mx-auto w-full max-w-3xl px-4 py-7 md:py-10">
       <header className="mb-6 flex items-start gap-3">
         <Link
-          href={`/org/${organizationSlug}/addresses`}
+          href={`/org/${organizationSlug}/direcciones/addresses`}
           aria-label={t.common.back}
           className="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >

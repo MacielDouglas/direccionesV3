@@ -37,7 +37,7 @@ export default async function AdminAgendaPage({ params, searchParams }: Props) {
 
   const role = session.memberRole?.role;
   if (!session.isSuperUser && (!role || !["admin", "owner"].includes(role))) {
-    redirect(`/org/${organizationSlug}/agenda`);
+    redirect(`/org/${organizationSlug}/direcciones/agenda`);
   }
 
   const organization = await getOrganizationBySlug(organizationSlug);

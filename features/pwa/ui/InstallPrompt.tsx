@@ -1,89 +1,37 @@
 "use client";
 
+import {
+  type BeforeInstallPromptEvent,
+  INSTALLED_KEY,
+  type InstallHint,
+  MANUAL_GRACE_MS,
+  NEVER_KEY,
+  SNOOZE_KEY,
+  SNOOZE_MS,
+  isInstalled,
+  isIos,
+  resolveManualHint,
+  safeGet,
+  safeSet,
+} from "@/features/pwa/core/install";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { Download } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-type BeforeInstallPromptEvent = Event & {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-};
-
-const NEVER_KEY = "pwa-install-never";
-const SNOOZE_KEY = "pwa-install-snoozed-at";
-const INSTALLED_KEY = "pwa-installed";
-const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
-const MANUAL_GRACE_MS = 2500;
-
-function safeGet(key: string): string | null {
-  try {
-    return window.localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function safeSet(key: string, value: string): void {
-  try {
-    window.localStorage.setItem(key, value);
-  } catch {
-    // armazenamento indisponível — ignora
-  }
-}
-
-function isStandaloneDisplay(): boolean {
-  const modes = ["standalone", "fullscreen", "minimal-ui", "window-controls-overlay"];
-  return modes.some((mode) => window.matchMedia(`(display-mode: ${mode})`).matches);
-}
-
-function isIosStandalone(): boolean {
-  return (window.navigator as unknown as { standalone?: boolean }).standalone === true;
-}
-
-function isLaunchedFromHomeScreen(): boolean {
-  if (document.referrer.startsWith("android-app://")) return true;
-  const params = new URLSearchParams(window.location.search);
-  const source = params.get("source");
-  if (source === "pwa" || source === "pwa-shortcut") return true;
-  return safeGet(INSTALLED_KEY) === "1";
-}
-
-function isInstalled(): boolean {
-  return isStandaloneDisplay() || isIosStandalone() || isLaunchedFromHomeScreen();
-}
-
-function isIos(ua: string): boolean {
-  return /iphone|ipad|ipod/i.test(ua);
-}
-
-function isAndroid(ua: string): boolean {
-  return /android/i.test(ua);
-}
-
-function isWebView(ua: string): boolean {
-  if (/;\s*wv\)/i.test(ua) || /\bWebView\b/i.test(ua)) return true;
-  if ("Android" in window) return true;
-  // WebView Android clássico: tem Version/ mas não Chrome/
-  return isAndroid(ua) && /Version\/\d/i.test(ua) && !/Chrome\/\d/i.test(ua);
-}
-
-function isLocalhost(): boolean {
-  const host = window.location.hostname;
-  return host === "localhost" || host === "127.0.0.1" || host === "[::1]";
-}
-
-type ManualContext = "webview" | "dev" | "android";
+/** No hub a instalação vive em uma seção própria, abaixo dos cards. */
+const SUPPRESSED_PATHS = ["/hub"];
 
 export function InstallPrompt() {
   const { t } = useI18n();
+  const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [installed, setInstalled] = useState(false);
   const [never, setNever] = useState(false);
   const [snoozed, setSnoozed] = useState(false);
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [installing, setInstalling] = useState(false);
-  const [iosHint, setIosHint] = useState(false);
-  const [manual, setManual] = useState<ManualContext | null>(null);
+  const [manual, setManual] = useState<InstallHint | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -119,7 +67,7 @@ export function InstallPrompt() {
     setSnoozed(Date.now() - snoozeAt < SNOOZE_MS);
 
     if (isIos(ua)) {
-      setIosHint(true);
+      setManual("ios");
       setMounted(true);
       return;
     }
@@ -147,8 +95,7 @@ export function InstallPrompt() {
     // o Chrome também não oferece instalação — mostra orientação manual.
     const grace = window.setTimeout(() => {
       if (cancelled) return;
-      if (isWebView(ua)) setManual("webview");
-      else if (isAndroid(ua)) setManual(isLocalhost() ? "dev" : "android");
+      setManual(resolveManualHint(ua));
     }, MANUAL_GRACE_MS);
 
     setMounted(true);
@@ -172,11 +119,12 @@ export function InstallPrompt() {
   };
 
   if (!mounted || installed || never || snoozed) return null;
+  if (pathname && SUPPRESSED_PATHS.includes(pathname)) return null;
 
   const canInstall = deferred !== null;
 
   // Desktop aguarda o evento nativo; Android mostra após a pausa; iOS sempre orienta.
-  if (!iosHint && !canInstall && manual === null) return null;
+  if (manual === null && !canInstall) return null;
 
   // Instalação em 1 toque (diálogo nativo do navegador).
   const handleInstall = async () => {
@@ -197,15 +145,16 @@ export function InstallPrompt() {
     }
   };
 
-  const hint = iosHint
-    ? t.pwa.iosHint
-    : manual === "webview"
-      ? t.pwa.webviewHint
-      : manual === "dev"
-        ? t.pwa.devHint
-        : manual === "android"
-          ? t.pwa.androidHint
-          : null;
+  const hint =
+    manual === "ios"
+      ? t.pwa.iosHint
+      : manual === "webview"
+        ? t.pwa.webviewHint
+        : manual === "dev"
+          ? t.pwa.devHint
+          : manual === "android"
+            ? t.pwa.androidHint
+            : null;
 
   return (
     <section

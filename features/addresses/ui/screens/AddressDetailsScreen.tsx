@@ -46,7 +46,7 @@ export default async function AddressDetailsScreen({
     <main className="mx-auto w-full max-w-3xl px-4 py-7 md:py-10">
       <header className="mb-5 flex items-start gap-3">
         <Link
-          href={`/org/${organizationSlug}/addresses`}
+          href={`/org/${organizationSlug}/direcciones/addresses`}
           aria-label={t.common.back}
           className="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
@@ -134,7 +134,7 @@ export default async function AddressDetailsScreen({
 
           <div className="flex flex-col gap-2 sm:flex-row">
             <Link
-              href={`/org/${organizationSlug}/addresses/${address.id}/edit`}
+              href={`/org/${organizationSlug}/direcciones/addresses/${address.id}/edit`}
               className="sm:flex-1"
             >
               <Button className="h-11 w-full">{t.addresses.editAddress}</Button>

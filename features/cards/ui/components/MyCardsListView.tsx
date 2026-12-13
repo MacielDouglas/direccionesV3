@@ -96,7 +96,7 @@ export function MyCardsListView({
           </p>
         </div>
         <Link
-          href={`/org/${organizationSlug}/addresses`}
+          href={`/org/${organizationSlug}/direcciones/addresses`}
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-brand-foreground shadow-xs transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <MapPin className="size-4 shrink-0" aria-hidden />

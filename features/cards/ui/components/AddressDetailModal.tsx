@@ -561,7 +561,7 @@ function AddressContent({
         ) : (
           <div className="flex flex-col gap-2 sm:flex-row">
             <Link
-              href={`/org/${organizationSlug}/addresses/${address.id}/edit`}
+              href={`/org/${organizationSlug}/direcciones/addresses/${address.id}/edit`}
               className="w-full sm:flex-1"
             >
               <Button className="h-11 w-full" variant="outline">

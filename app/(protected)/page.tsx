@@ -39,6 +39,13 @@ export default async function Home() {
     );
   }
 
+  // Usuários com organização e person devem SEMPRE passar pelo hub após login.
+  // O hub é a tela de escolha única entre Direcciones e Meeting.
+  // Só acessa "/" (este dashboard) quem NÃO tem org ou person (onboarding).
+  if (data.activeOrganization && data.person) {
+    redirect("/hub");
+  }
+
   const { session, activeOrganization: organization, memberRole } = data;
 
   return (

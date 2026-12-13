@@ -19,6 +19,8 @@ const es: I18nDictionary = {
     logoutConfirm: "Cerrando sesión…",
     themeToLight: "Cambiar a modo claro",
     themeToDark: "Cambiar a modo oscuro",
+    theme: "Tema",
+    themeSystem: "Sistema",
     sessionClosed: "Sesión cerrada correctamente",
     sessionCloseError: "Error al cerrar sesión. Intente nuevamente.",
     loading: "Cargando…",
@@ -113,6 +115,21 @@ const es: I18nDictionary = {
     offlineReadOnly: "Modo lectura offline",
     offlineWeekLocked: "Sin conexión: mostrando solo la semana guardada.",
     offlineNoData: "No hay datos guardados para uso offline.",
+  },
+  hub: {
+    pageTitle: "Elegir aplicación",
+    greetingMorning: "Buenos días, {name}",
+    greetingAfternoon: "Buenas tardes, {name}",
+    greetingEvening: "Buenas noches, {name}",
+    subtitle: "Elige una aplicación para continuar.",
+    yourOrganization: "Tu congregación",
+    apps: "Aplicaciones",
+    open: "Abrir",
+    soon: "Próximamente",
+    descriptionDirecciones: "Direcciones, mapas y rutas",
+    descriptionMeeting: "Reuniones y agenda",
+    settings: "Configuración",
+    userControls: "Controles de usuario",
   },
   footer: {
     tagline:
@@ -250,6 +267,7 @@ const es: I18nDictionary = {
     eventsToday: "{count} eventos hoy",
     cardsAddresses: "ver tus direcciones",
     goToCards: "Ir a mis tarjetas",
+    openMeeting: "Abrir Meeting",
     nextMeeting: {
       title: "Próxima reunión",
       partsCount: "{count} partes",
@@ -599,6 +617,12 @@ const es: I18nDictionary = {
   meetings: {
     title: "Reuniones",
     subtitle: "Programa de la semana y designaciones",
+    appPageTitle: "Meeting",
+    appDescription:
+      "El programa de la semana y las designaciones de tu congregación, siempre actualizados.",
+    openWeek: "Ver el programa de la semana",
+    backToHome: "Volver a Direcciones",
+    backToHub: "Cambiar de aplicación",
     adminDescription: "Conexión con el programa semanal de Meeting.",
     weekOf: "Semana del",
     midweekTitle: "Reunión entre semana",

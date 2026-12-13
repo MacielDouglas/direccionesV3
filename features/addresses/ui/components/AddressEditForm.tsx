@@ -129,7 +129,7 @@ export default function AddressEditForm({ address, existingNeighborhoods, existi
       }
 
       toast.success(t.addresses.addressUpdated);
-      router.push(`/org/${organization.slug}/addresses/${address.id}`);
+      router.push(`/org/${organization.slug}/direcciones/addresses/${address.id}`);
     } catch (err) {
       // Upload ok mas atualização falhou → remove o objeto órfão do R2
       if (imageKey) {

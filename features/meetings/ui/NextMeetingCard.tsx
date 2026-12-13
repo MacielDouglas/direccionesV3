@@ -46,7 +46,7 @@ export async function NextMeetingCard({
         <div className="mt-3 rounded-xl border border-meeting/25 bg-meeting/10 p-4">
           <p className="text-sm text-muted-foreground">{t.meetings.loadErrorDescription}</p>
           <Link
-            href={`/org/${organizationSlug}/reunioes`}
+            href={`/org/${organizationSlug}/direcciones/reunioes`}
             className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-meeting px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-meeting/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meeting"
           >
             {t.home.nextMeeting.viewProgram}

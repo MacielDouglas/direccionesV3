@@ -69,9 +69,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  // maximumScale: 1, // evita zoom involuntário em inputs no iOS
-  // userScalable: false, // junto com maximumScale — padrão para app-like
-  viewportFit: "cover", // safe area para notch/dynamic island
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
@@ -134,6 +133,7 @@ export default async function RootLayout({
                 <NavigationProvider>{children}</NavigationProvider>
               </GlobalMapProvider>
             </NetworkStatusProvider>
+            <div id="portal-root" />
           </I18nProvider>
         </ThemeProvider>
       </body>

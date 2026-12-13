@@ -95,7 +95,7 @@ export async function createAgendaEventAction(
 
     await createEvent(organizationId, parsed.data);
 
-    revalidatePath(`/org/${organizationSlug}/agenda`);
+    revalidatePath(`/org/${organizationSlug}/direcciones/agenda`);
     revalidatePath(`/org/${organizationSlug}/admin/agenda`);
     return {};
   } catch (err) {
@@ -149,7 +149,7 @@ export async function updateAgendaEventAction(
       saveFieldOption(event.organizationId, "territorio", territorio),
     ]);
 
-    revalidatePath(`/org/${organizationSlug}/agenda`);
+    revalidatePath(`/org/${organizationSlug}/direcciones/agenda`);
     revalidatePath(`/org/${organizationSlug}/admin/agenda`);
     return {};
   } catch (err) {
@@ -176,7 +176,7 @@ export async function deleteAgendaEventAction(
     if (!event) return { error: "Evento no encontrado." };
 
     await prisma.agendaEvent.delete({ where: { id: eventId } });
-    revalidatePath(`/org/${organizationSlug}/agenda`);
+    revalidatePath(`/org/${organizationSlug}/direcciones/agenda`);
     revalidatePath(`/org/${organizationSlug}/admin/agenda`);
     return {};
   } catch (err) {

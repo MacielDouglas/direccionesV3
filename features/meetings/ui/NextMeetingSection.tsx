@@ -303,7 +303,7 @@ export function NextMeetingSection({
 
                   <div className="mt-2 border-t border-border px-4 py-4">
                     <Link
-                      href={`/org/${organizationSlug}/reunioes`}
+                      href={`/org/${organizationSlug}/direcciones/reunioes`}
                       onClick={() => setOpen(false)}
                       className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-meeting px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-meeting/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meeting"
                     >

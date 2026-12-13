@@ -140,7 +140,7 @@ export default async function UserPage({ params }: Props) {
                 {cards.map((card) => (
                   <li key={card.id}>
                     <Link
-                      href={`/org/${organizationSlug}/my-cards#card-${card.id}`}
+                      href={`/org/${organizationSlug}/direcciones/my-cards#card-${card.id}`}
                       className="
                     flex items-center gap-3
                     rounded-2xl border bg-card px-4 py-3.5

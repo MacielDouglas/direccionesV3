@@ -126,6 +126,7 @@ flowchart LR
 direcciones-v3/
 ├── app/
 │   ├── (protected)/              # Rotas autenticadas
+│   │   ├── hub/                  # Escolha de aplicativo pós-login
 │   │   ├── org/[organizationSlug]/
 │   │   │   ├── (admin)/admin/    # Páginas exclusivas para owner/admin
 │   │   │   │   ├── agenda/
@@ -135,12 +136,14 @@ direcciones-v3/
 │   │   │   │   ├── reunioes/     # Conexão com o programa semanal do Meeting
 │   │   │   │   └── users/
 │   │   │   └── (members)/        # Páginas para todos os membros
-│   │   │       ├── addresses/
-│   │   │       ├── agenda/
-│   │   │       ├── my-cards/
-│   │   │       ├── reunioes/     # Programa semanal (meio de semana + fim de semana)
-│   │   │       ├── surveys/
-│   │   │       └── user/
+│   │   │       ├── direcciones/  # App Direcciones (home em /org/[slug])
+│   │   │       │   ├── addresses/
+│   │   │       │   ├── agenda/
+│   │   │       │   ├── my-cards/
+│   │   │       │   ├── reunioes/  # Programa semanal (meio de semana + fim de semana)
+│   │   │       │   ├── surveys/
+│   │   │       │   └── user/
+│   │   │       └── meeting/      # App Meeting
 │   │   └── organizations/        # Seletor de organização
 │   ├── (public)/login/           # Página de autenticação pública
 │   ├── api/                      # Upload/exclusão de arquivos + handler do Better Auth

@@ -12,8 +12,8 @@ const organizationIdSchema = z.string().min(1);
 async function revalidateSavedTextPaths(organizationSlug: string) {
   revalidatePath(`/org/${organizationSlug}/admin/textos`);
   revalidatePath(`/org/${organizationSlug}/admin/agenda`);
-  revalidatePath(`/org/${organizationSlug}/agenda`);
-  revalidatePath(`/org/${organizationSlug}/addresses`);
+  revalidatePath(`/org/${organizationSlug}/direcciones/agenda`);
+  revalidatePath(`/org/${organizationSlug}/direcciones/addresses`);
 }
 
 export async function renameSavedTextAction(

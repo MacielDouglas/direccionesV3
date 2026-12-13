@@ -28,7 +28,7 @@ export default async function AddressEditScreen({ organizationSlug, addressId }:
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-2">
       <header className="flex items-center gap-3 px-4 pb-2 pt-4">
         <Link
-          href={`/org/${organizationSlug}/addresses/${addressId}`}
+          href={`/org/${organizationSlug}/direcciones/addresses/${addressId}`}
           className="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           aria-label={t.addresses.backToDetailsAria}
         >

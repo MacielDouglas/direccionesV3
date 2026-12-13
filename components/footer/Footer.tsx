@@ -58,7 +58,7 @@ export default async function Footer({ organization }: FooterProps) {
               {organization?.slug && (
                 <li>
                   <Link
-                    href={`/org/${organization.slug}/user`}
+                    href={`/org/${organization.slug}/direcciones/user`}
                     className="press rounded-md py-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     {t.footer.profile}

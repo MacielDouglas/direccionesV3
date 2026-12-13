@@ -4,7 +4,15 @@ import { eventTime, todayInBrasiliaDateOnly } from "@/features/agenda/utils/agen
 import { countMyCards, countMyTotalAddresses } from "@/features/cards/application/card.service";
 import { NextMeetingCard } from "@/features/meetings/ui/NextMeetingCard";
 import { getServerDictionary } from "@/lib/i18n/server";
-import { CalendarDays, ChevronRight, CreditCard, MapPinned, Plus, Shield } from "lucide-react";
+import {
+  CalendarDays,
+  ChevronRight,
+  CreditCard,
+  LayoutGrid,
+  MapPinned,
+  Plus,
+  Shield,
+} from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -43,7 +51,7 @@ export async function HomeDashboard({
       <div className="mt-6 space-y-8">
         {/* 1 — Meus cartões (mesmo tamanho do resumo de Mis Tarjetas) */}
         <Link
-          href={`/org/${organizationSlug}/my-cards`}
+          href={`/org/${organizationSlug}/direcciones/my-cards`}
           className="group flex items-center justify-between gap-4 rounded-2xl bg-black p-5 text-white shadow-xs shadow-black/20 transition-transform active:scale-[0.99]"
         >
           <div className="min-w-0">
@@ -71,14 +79,23 @@ export async function HomeDashboard({
 
         {/* 2 — Cadastrar um novo endereço */}
         <Link
-          href={`/org/${organizationSlug}/addresses/new`}
+          href={`/org/${organizationSlug}/direcciones/addresses/new`}
           className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand px-5 py-3.5 text-sm font-semibold text-brand-foreground shadow-sm transition-colors hover:bg-brand/90 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <Plus className="size-4" aria-hidden="true" />
           {t.addresses.sendNew}
         </Link>
 
-        {/* 3 — Programação de hoje (a pergunta da rua: onde preciso estar) */}
+        {/* 3 — Meeting: porta de entrada do aplicativo Meeting */}
+        <Link
+          href={`/org/${organizationSlug}/meeting`}
+          className="press inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-meeting px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:brightness-105 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          <LayoutGrid className="size-4" aria-hidden="true" />
+          {t.home.openMeeting}
+        </Link>
+
+        {/* 4 — Programação de hoje (a pergunta da rua: onde preciso estar) */}
         <section aria-labelledby="today-agenda">
           <div className="flex items-center justify-between">
             <h2
@@ -89,7 +106,7 @@ export async function HomeDashboard({
               {t.home.todayAgenda}
             </h2>
             <Link
-              href={`/org/${organizationSlug}/agenda`}
+              href={`/org/${organizationSlug}/direcciones/agenda`}
               className="inline-flex min-h-11 items-center text-sm font-medium text-brand transition-colors hover:text-brand-muted"
             >
               {t.agenda.title}
@@ -107,7 +124,7 @@ export async function HomeDashboard({
                   return (
                     <li key={event.id}>
                       <Link
-                        href={`/org/${organizationSlug}/agenda#event-${event.id}`}
+                        href={`/org/${organizationSlug}/direcciones/agenda#event-${event.id}`}
                         className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-2.5 transition-colors hover:bg-surface-subtle-light dark:hover:bg-surface-subtle-dark"
                       >
                         <div className="flex h-9 min-w-9 flex-col items-center justify-center rounded-lg bg-black px-2 text-white">
@@ -134,7 +151,7 @@ export async function HomeDashboard({
               </ul>
               {hiddenEventsCount > 0 ? (
                 <Link
-                  href={`/org/${organizationSlug}/agenda`}
+                  href={`/org/${organizationSlug}/direcciones/agenda`}
                   className="mt-2 inline-flex min-h-11 w-full items-center justify-center text-sm font-medium text-brand transition-colors hover:text-brand-muted"
                 >
                   {t.home.viewAgenda}
@@ -145,7 +162,7 @@ export async function HomeDashboard({
             <div className="mt-3 rounded-xl border border-border bg-card p-4 text-center">
               <p className="text-sm text-muted-foreground">{t.home.noEventsToday}</p>
               <Link
-                href={`/org/${organizationSlug}/agenda`}
+                href={`/org/${organizationSlug}/direcciones/agenda`}
                 className="mt-1.5 inline-flex min-h-11 items-center text-sm font-medium text-brand transition-colors hover:text-brand-muted"
               >
                 {t.home.viewAgenda}
@@ -154,7 +171,7 @@ export async function HomeDashboard({
           )}
         </section>
 
-        {/* 4 — Administração (só owner/admin): botão + alerta de exclusões */}
+        {/* 5 — Administração (só owner/admin): botão + alerta de exclusões */}
         {isAdminOrOwner && (
           <div className="space-y-3">
             <Link
@@ -168,7 +185,7 @@ export async function HomeDashboard({
           </div>
         )}
 
-        {/* 5 — Reuniões (todos): próxima reunião + modal com a programação — streaming isolado: não bloqueia o resto em rede lenta */}
+        {/* 6 — Reuniões (todos): próxima reunião + modal com a programação — streaming isolado: não bloqueia o resto em rede lenta */}
         <Suspense
           fallback={
             <output
