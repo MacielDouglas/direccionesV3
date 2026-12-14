@@ -1,7 +1,7 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import { CheckCircle2, MapPin } from "lucide-react";
+import { cn } from "@/lib/utils";
 import type { AvailableAddress } from "../types/card.types";
 
 interface Props {

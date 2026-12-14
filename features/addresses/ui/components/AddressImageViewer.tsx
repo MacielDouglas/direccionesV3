@@ -1,5 +1,8 @@
 "use client";
 
+import { X } from "lucide-react";
+import Image from "next/image";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -10,9 +13,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useI18n } from "@/lib/i18n/I18nProvider";
-import { X } from "lucide-react";
-import Image from "next/image";
-import { useState } from "react";
 
 type Props = { src: string; alt: string };
 

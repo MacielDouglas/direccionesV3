@@ -1,10 +1,10 @@
+import type { MeetingCleaning, MeetingDetail } from "@/features/meetings/domain/meeting.schema";
 import type {
   BlockPlacement,
   MeetingAssignment,
   MeetingLocale,
   NumberedBlock,
 } from "@/features/meetings/domain/meeting-section";
-import type { MeetingCleaning, MeetingDetail } from "@/features/meetings/domain/meeting.schema";
 
 export function parseDay(iso: string): Date {
   const [year, month, day] = iso.split("-").map(Number);

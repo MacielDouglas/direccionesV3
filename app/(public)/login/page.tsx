@@ -1,7 +1,7 @@
-import { LoginCard } from "@/components/LoginCard";
-import { getServerDictionary } from "@/lib/i18n/server";
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
+import { LoginCard } from "@/components/LoginCard";
+import { getServerDictionary } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerDictionary();
@@ -28,7 +28,7 @@ export default async function LoginPage() {
   const t = await getServerDictionary();
 
   return (
-    <div
+    <section
       aria-label={t.login.title}
       className="relative flex min-h-dvh w-full flex-col items-center justify-center bg-stone-950 px-4 pt-[max(1.5rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))]"
     >
@@ -47,6 +47,6 @@ export default async function LoginPage() {
       </div>
 
       <LoginCard />
-    </div>
+    </section>
   );
 }

@@ -51,6 +51,7 @@ export function I18nProvider({ children, initialLocale = "pt" }: I18nProviderPro
     } catch {
       /* localStorage indisponível — idioma vale só para a sessão */
     }
+    // biome-ignore lint/suspicious/noDocumentCookie: cookie síncrono é o único jeito de persistir o locale para SSR
     document.cookie = `${LOCALE_COOKIE_NAME}=${next}; path=/; max-age=31536000; samesite=lax`;
     document.documentElement.lang = next;
   }, []);

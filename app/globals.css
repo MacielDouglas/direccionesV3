@@ -195,6 +195,7 @@
 
   /* Toasts no topo respeitam notch/dynamic island/câmera */
   [data-sonner-toaster][data-y-position="top"] {
+    /* biome-ignore lint/complexity/noImportantStyles: sobrescreve o top inline do Sonner */
     top: max(0.5rem, env(safe-area-inset-top, 0px)) !important;
   }
 
@@ -206,20 +207,27 @@
     *,
     *::before,
     *::after {
+      /* biome-ignore lint/complexity/noImportantStyles: padrão WCAG, precisa vencer estilos inline de libs */
       animation-duration: 0.01ms !important;
+      /* biome-ignore lint/complexity/noImportantStyles: padrão WCAG, precisa vencer estilos inline de libs */
       transition-duration: 0.01ms !important;
     }
   }
 
   /* Mapbox popup — reset para tema customizado */
   .card-address-popup .mapboxgl-popup-content {
+    /* biome-ignore lint/complexity/noImportantStyles: sobrescreve o CSS do Mapbox GL */
     background: black !important;
+    /* biome-ignore lint/complexity/noImportantStyles: sobrescreve o CSS do Mapbox GL */
     padding: 0 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: sobrescreve o CSS do Mapbox GL */
     box-shadow: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: sobrescreve o CSS do Mapbox GL */
     border-radius: 0 !important;
   }
 
   .card-address-popup .mapboxgl-popup-tip {
+    /* biome-ignore lint/complexity/noImportantStyles: sobrescreve o CSS do Mapbox GL */
     display: none !important;
   }
 

@@ -1,11 +1,11 @@
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { cache } from "react";
 import { toRole } from "@/domains/member/utils/toRole";
 import { auth } from "@/lib/auth";
 import { type AppRole, canAccess } from "@/lib/autorize";
 import type { Locale } from "@/lib/i18n/types";
 import { prisma } from "@/lib/prisma";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import { cache } from "react";
 
 // ✅ Idioma persistido do usuário no banco (fallback quando não há cookie)
 export const getUserLanguage = cache(async (): Promise<Locale | null> => {
