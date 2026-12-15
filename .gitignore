@@ -53,4 +53,5 @@ public/workbox-*.js
 public/swe-worker-*.js
 public/fallback-*.js
 
-/app/generated/prisma
+# cliente prisma gerado (prisma generate)
+/src/generated/prisma
