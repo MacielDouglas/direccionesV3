@@ -20,11 +20,7 @@ export function SuperUserOrganizations({ organizations }: { organizations: Super
 
   return (
     <section aria-labelledby="super-orgs-title" className="text-left">
-      <h2
-        id="super-orgs-title"
-        className="mb-1 flex items-center gap-2 text-base font-semibold text-foreground"
-      >
-        <Building2 className="size-4 text-brand" aria-hidden />
+      <h2 id="super-orgs-title" className="mb-1 text-xl font-light text-foreground">
         {t.superuser.panelOrganizations}
       </h2>
       <p className="mb-3 text-sm text-muted-foreground">{t.superuser.panelOrganizationsHint}</p>
@@ -39,7 +35,7 @@ export function SuperUserOrganizations({ organizations }: { organizations: Super
           {organizations.map((org) => (
             <li
               key={org.id}
-              className="flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-xs sm:flex-row sm:items-center"
+              className="flex flex-col gap-3 border border-border bg-card p-4 sm:flex-row sm:items-center"
             >
               <div className="flex min-w-0 flex-1 flex-col">
                 <p className="truncate text-sm font-medium text-foreground">{org.name}</p>

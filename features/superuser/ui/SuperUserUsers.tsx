@@ -80,11 +80,7 @@ export function SuperUserUsers({
 
   return (
     <section aria-labelledby="super-users-title" className="text-left">
-      <h2
-        id="super-users-title"
-        className="mb-1 flex items-center gap-2 text-base font-semibold text-foreground"
-      >
-        <UserRoundX className="size-4 text-brand" aria-hidden />
+      <h2 id="super-users-title" className="mb-1 text-xl font-light text-foreground">
         {t.superuser.panelUsersWithoutOrg}
       </h2>
       <p className="mb-3 text-sm text-muted-foreground">{t.superuser.panelUsersHint}</p>
@@ -101,7 +97,7 @@ export function SuperUserUsers({
             return (
               <li
                 key={user.id}
-                className="flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-xs sm:flex-row sm:items-center"
+                className="flex flex-col gap-3 border border-border bg-card p-4 sm:flex-row sm:items-center"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-3">
                   <Avatar className="size-10 shrink-0">

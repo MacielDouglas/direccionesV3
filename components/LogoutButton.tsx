@@ -35,7 +35,7 @@ export default function LogoutButton({ className }: { className?: string }) {
       disabled={loading}
       aria-busy={loading}
       aria-label={loading ? t.common.logoutConfirm : t.common.logout}
-      className={cn("w-full rounded-full", className)}
+      className={cn("min-h-11 w-full gap-2", className)}
     >
       <LogOut className="h-4 w-4" aria-hidden="true" />
       {loading ? t.common.logoutConfirm : t.common.logout}

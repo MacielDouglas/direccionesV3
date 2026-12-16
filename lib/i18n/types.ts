@@ -243,6 +243,7 @@ export type I18nDictionary = {
       viewDetails: string;
       viewProgram: string;
       timeToBeDefined: string;
+      noMeetingsThisWeek: string;
     };
   };
   addresses: {

@@ -254,6 +254,7 @@ const es: I18nDictionary = {
       viewDetails: "Ver programa completo",
       viewProgram: "Ver programa",
       timeToBeDefined: "Horario por definir",
+      noMeetingsThisWeek: "Sin programación esta semana",
     },
   },
   addresses: {

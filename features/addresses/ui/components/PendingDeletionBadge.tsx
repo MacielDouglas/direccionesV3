@@ -1,6 +1,5 @@
 import { AlertTriangle } from "lucide-react";
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
 import { getServerDictionary } from "@/lib/i18n/server";
 import { prisma } from "@/lib/prisma";
 
@@ -28,10 +27,13 @@ export async function PendingDeletionBadge({
   return (
     <Link
       href={`/org/${orgSlug}/addresses/pending-deletion`}
-      className={buttonVariants({ variant: "destructive" })}
+      className="flex aspect-[2/1] flex-col justify-between gap-3 bg-destructive p-4 text-white transition-colors hover:bg-destructive/90 active:scale-[0.99]"
     >
-      <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-      {label}
+      <div className="flex items-start gap-3">
+        <AlertTriangle className="size-5 shrink-0" aria-hidden="true" />
+        <span className="text-sm font-medium">{label}</span>
+      </div>
+      <span className="text-xs font-medium">{t.addresses.pendingDeletion}</span>
     </Link>
   );
 }

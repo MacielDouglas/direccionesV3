@@ -1,8 +1,15 @@
 "use client";
 
-import { Languages } from "lucide-react";
+import { Check, Globe } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useHaptic } from "@/app/hooks/useHaptic";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { localeLabels } from "@/lib/i18n/dictionaries";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import type { Locale } from "@/lib/i18n/types";
@@ -30,62 +37,94 @@ export function LanguageSelector({
     router.refresh();
   }
 
+  const currentLabel = localeLabels[locale];
+
   if (compact) {
     return (
-      <fieldset
+      <Select
+        value={locale}
+        onValueChange={handleChangeLanguage}
         aria-label={t.login.chooseLanguage}
-        className={cn(
-          "inline-flex w-fit rounded-full border border-white/15 bg-white/10 p-1 backdrop-blur-sm",
-          className,
-        )}
       >
-        {locales.map((l) => (
-          <button
-            key={l}
-            type="button"
-            onClick={() => handleChangeLanguage(l)}
-            aria-pressed={locale === l}
-            aria-label={localeLabels[l]}
-            className={cn(
-              "min-h-11 rounded-full px-4 text-xs font-medium transition-colors",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-              locale === l
-                ? "bg-brand text-brand-foreground shadow-sm"
-                : "text-white/70 hover:text-white",
-            )}
-          >
-            {l.toUpperCase()}
-          </button>
-        ))}
-      </fieldset>
+        <SelectTrigger
+          className={cn(
+            "min-w-[40px] h-10 bg-transparent border border-border",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+            "data-[placeholder]:text-muted-foreground",
+            className,
+          )}
+        >
+          <SelectValue
+            placeholder={
+              <span className="flex items-center justify-center">
+                <Globe className="size-4" aria-hidden="true" />
+              </span>
+            }
+          />
+        </SelectTrigger>
+        <SelectContent position="popper" side="bottom" align="end">
+          {locales.map((l) => (
+            <SelectItem
+              key={l}
+              value={l}
+              className={cn(
+                "flex items-center gap-2 px-2 py-1.5 text-sm",
+                locale === l && "bg-accent text-accent-foreground",
+              )}
+            >
+              <span className="flex items-center gap-1.5 font-medium">
+                {locale === l && <Check className="size-3.5 text-current" aria-hidden="true" />}
+                <Globe className="size-3.5" aria-hidden="true" />
+                {localeLabels[l]}
+              </span>
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     );
   }
 
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
-      <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-        <Languages className="size-3.5" aria-hidden="true" />
-        {t.user.languagePreference}
-      </span>
-      <div className="inline-flex w-fit rounded-full border border-border bg-card p-1 shadow-xs">
+    <Select
+      value={locale}
+      onValueChange={handleChangeLanguage}
+      aria-label={t.user.languagePreference}
+    >
+      <SelectTrigger
+        className={cn(
+          "w-fit h-10 bg-transparent border border-border",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "data-[placeholder]:text-muted-foreground",
+          className,
+        )}
+      >
+        <SelectValue
+          placeholder={
+            <span className="flex items-center gap-2 text-sm font-medium">
+              <Globe className="size-4" aria-hidden="true" />
+              {currentLabel}
+            </span>
+          }
+        />
+      </SelectTrigger>
+      <SelectContent position="popper" side="bottom" align="start">
         {locales.map((l) => (
-          <button
+          <SelectItem
             key={l}
-            type="button"
-            onClick={() => handleChangeLanguage(l)}
-            aria-pressed={locale === l}
+            value={l}
             className={cn(
-              "min-h-10 rounded-full px-4 text-sm font-medium transition-colors",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-              locale === l
-                ? "bg-brand text-brand-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground",
+              "flex items-center gap-2 px-2 py-1.5 text-sm",
+              locale === l && "bg-accent text-accent-foreground",
             )}
           >
-            {localeLabels[l]}
-          </button>
+            <span className="flex items-center gap-1.5 font-medium">
+              {locale === l && <Check className="size-3.5 text-current" aria-hidden="true" />}
+              <Globe className="size-3.5" aria-hidden="true" />
+              {localeLabels[l]}
+            </span>
+          </SelectItem>
         ))}
-      </div>
-    </div>
+      </SelectContent>
+    </Select>
   );
 }

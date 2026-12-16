@@ -92,14 +92,24 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
 
   if (successOrg) {
     return (
-      <div className="flex flex-col items-center gap-5 text-foreground">
-        <div className="flex flex-col items-center gap-2 text-center">
-          <CheckCircle2 className="size-12 text-brand" aria-hidden />
-          <h2 className="text-lg font-semibold tracking-tight">{t.invitations.welcomeCardTitle}</h2>
+      <div className="flex flex-col gap-5 text-foreground">
+        <div className="flex flex-col gap-2">
+          <span
+            aria-hidden="true"
+            className="grid size-14 place-items-center bg-foreground text-background"
+          >
+            <CheckCircle2 className="size-7" />
+          </span>
+          <h2 className="text-xl font-light">{t.invitations.welcomeCardTitle}</h2>
           <p className="text-sm text-muted-foreground">{t.invitations.goToOrgHint}</p>
         </div>
 
-        <Button type="button" onClick={goToOrg} className="w-full gap-2 rounded-full" autoFocus>
+        <Button
+          type="button"
+          onClick={goToOrg}
+          className="min-h-12 w-full gap-2 text-sm font-semibold"
+          autoFocus
+        >
           <ArrowRight className="size-4" aria-hidden />
           {t.invitations.goToOrg.replace("{orgName}", successOrg.name)}
         </Button>
@@ -110,14 +120,17 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
   }
 
   return (
-    <div className="space-y-5 text-foreground">
-      <div className="space-y-1.5">
-        <h2 className="text-lg font-semibold tracking-tight">{t.invitations.welcomeCardTitle}</h2>
+    <div className="flex flex-col gap-5 text-foreground">
+      <div className="flex flex-col gap-1.5">
+        <h2 className="text-xl font-light">{t.invitations.welcomeCardTitle}</h2>
         <p className="text-sm text-muted-foreground">{t.invitations.notInOrg}</p>
       </div>
 
-      <div className="flex flex-col items-stretch gap-2">
-        <label htmlFor="welcome-token" className="text-sm font-medium">
+      <div className="flex flex-col gap-2">
+        <label
+          htmlFor="welcome-token"
+          className="text-xs font-semibold uppercase tracking-widest text-muted-foreground"
+        >
           {t.invitations.tokenLabel}
         </label>
         <InputOTP
@@ -170,7 +183,7 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
         onClick={handleSubmit}
         disabled={loading}
         aria-busy={loading}
-        className="w-full gap-2 rounded-full"
+        className="min-h-12 w-full gap-2 text-sm font-semibold"
       >
         {loading ? (
           <Loader2 className="size-4 animate-spin" aria-hidden />

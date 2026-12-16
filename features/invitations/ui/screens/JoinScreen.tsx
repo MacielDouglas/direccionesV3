@@ -42,36 +42,58 @@ export function JoinScreen({ token }: { token: string }) {
 
   return (
     <main
-      className="flex min-h-svh flex-col items-center justify-center px-4 py-10"
+      id="main-content"
+      className="flex min-h-svh flex-col items-center justify-center bg-background px-6 py-10"
       style={{ paddingBottom: "max(2.5rem, env(safe-area-inset-bottom, 0px))" }}
     >
-      <article className="flex w-full max-w-sm flex-col items-center gap-4 rounded-2xl border bg-card p-6 text-center shadow-xs">
+      <article className="flex w-full max-w-sm flex-col gap-6">
         {status === "success" ? (
           <>
-            <CheckCircle className="h-12 w-12 text-green-500" aria-hidden />
-            <h1 className="max-w-full break-words text-balance text-xl font-semibold tracking-tight">
-              {t.invitations.welcomeTitle.replace("{orgName}", orgName ?? "")}
-            </h1>
-            <p className="text-sm text-muted-foreground">{t.invitations.redirecting}</p>
+            <span
+              aria-hidden="true"
+              className="grid size-14 place-items-center bg-foreground text-background"
+            >
+              <CheckCircle className="size-7" />
+            </span>
+            <div className="flex flex-col gap-2">
+              <h1 className="text-balance text-3xl font-light leading-tight tracking-tight">
+                {t.invitations.welcomeTitle.replace("{orgName}", orgName ?? "")}
+              </h1>
+              <p className="text-sm text-muted-foreground">{t.invitations.redirecting}</p>
+            </div>
           </>
         ) : status === "error" ? (
           <>
-            <XCircle className="h-12 w-12 text-destructive" aria-hidden />
-            <h1 className="text-balance text-xl font-semibold tracking-tight">
-              {t.invitations.invalidLink}
-            </h1>
-            <p className="max-w-full break-words text-sm text-muted-foreground">{errorMsg}</p>
-            <Button variant="outline" onClick={() => router.push("/")} className="min-h-11 w-full">
+            <span
+              aria-hidden="true"
+              className="grid size-14 place-items-center bg-destructive text-white"
+            >
+              <XCircle className="size-7" />
+            </span>
+            <div className="flex flex-col gap-2">
+              <h1 className="text-balance text-3xl font-light leading-tight tracking-tight">
+                {t.invitations.invalidLink}
+              </h1>
+              <p className="break-words text-sm text-muted-foreground">{errorMsg}</p>
+            </div>
+            <Button
+              variant="outline"
+              onClick={() => router.push("/")}
+              className="min-h-12 w-full text-sm font-semibold"
+            >
               {t.invitations.backToHome}
             </Button>
           </>
         ) : (
           <>
-            <div className="flex flex-col items-center gap-3">
-              <div className="rounded-full bg-brand/10 p-4">
-                <Users className="h-8 w-8 text-brand" aria-hidden />
-              </div>
-              <h1 className="text-balance text-xl font-semibold tracking-tight">
+            <span
+              aria-hidden="true"
+              className="grid size-14 place-items-center bg-brand text-brand-foreground"
+            >
+              <Users className="size-7" />
+            </span>
+            <div className="flex flex-col gap-2">
+              <h1 className="text-balance text-3xl font-light leading-tight tracking-tight">
                 {t.invitations.joinTitle}
               </h1>
               <p className="text-sm text-muted-foreground">{t.invitations.joinDescription}</p>
@@ -80,7 +102,7 @@ export function JoinScreen({ token }: { token: string }) {
             <Button
               onClick={handleJoin}
               disabled={status === "loading"}
-              className="min-h-11 w-full gap-2 rounded-full"
+              className="min-h-12 w-full gap-2 text-sm font-semibold"
             >
               {status === "loading" ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden />

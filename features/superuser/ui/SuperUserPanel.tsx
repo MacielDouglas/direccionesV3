@@ -24,8 +24,10 @@ export default async function SuperUserPanel({ email }: { email: string }) {
   return (
     <main className="w-full overflow-y-auto">
       <div className="mx-auto w-full max-w-3xl space-y-8 px-4 py-10">
-        <header className="text-center">
-          <h1 className="text-3xl font-semibold tracking-tight">{t.superuser.panelTitle}</h1>
+        <header>
+          <h1 className="text-3xl font-light tracking-tight sm:text-4xl">
+            {t.superuser.panelTitle}
+          </h1>
           <p className="mt-2 text-sm text-muted-foreground">{email}</p>
         </header>
 

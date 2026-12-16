@@ -251,6 +251,7 @@ const ptBR: I18nDictionary = {
       viewDetails: "Ver programação completa",
       viewProgram: "Ver programação",
       timeToBeDefined: "Horário a definir",
+      noMeetingsThisWeek: "Sem programação esta semana",
     },
   },
   addresses: {

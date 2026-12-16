@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inconsolata, Outfit } from "next/font/google";
+import { Inconsolata, Open_Sans } from "next/font/google";
 import "@/app/globals.css";
 import { ThemeProvider } from "next-themes";
 import { NavigationProvider } from "@/components/NavigationProvider";
@@ -12,10 +12,10 @@ import { RegisterSW } from "@/features/pwa/ui/RegisterSW";
 import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { getServerDictionary, getServerLocale } from "@/lib/i18n/server";
 
-const outfit = Outfit({
+// Open Sans: humanista tipo Segoe UI (Modern UI/Metro), pesos 300–800 via eixo variável
+const openSans = Open_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-outfit",
+  variable: "--font-open-sans",
   display: "swap",
 });
 
@@ -37,8 +37,7 @@ export const metadata: Metadata = {
   applicationName: "Direcciones",
   appleWebApp: {
     capable: true,
-    // Telas claras: barra opaca com texto escuro funde com o tema.
-    // A tela de login (escura) sobrescreve para "black-translucent".
+    // Telas claras/escuras do tema: barra opaca com texto do sistema.
     statusBarStyle: "default",
     title: "Direcciones",
   },
@@ -72,8 +71,8 @@ export const viewport: Viewport = {
   // userScalable: false, // junto com maximumScale — padrão para app-like
   viewportFit: "cover", // safe area para notch/dynamic island
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf8f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#161310" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
@@ -95,7 +94,7 @@ export default async function RootLayout({
       </head>
       <body
         className={`
-          ${outfit.variable} ${inconsolata.variable}
+          ${openSans.variable} ${inconsolata.variable}
           font-sans antialiased
           overflow-x-hidden
           bg-background text-foreground
