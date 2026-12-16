@@ -40,6 +40,10 @@ yarn-error.log*
 # opencode
 .opencode/
 
+# skills de agente instaladas localmente (sincronizadas de github.com/emilkowalski/skills)
+.agents/
+skills-lock.json
+
 # arquivos temporários
 scratch-test.tsx
 
