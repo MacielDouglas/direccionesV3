@@ -53,7 +53,8 @@ export default function LoginButton() {
   return (
     <Button
       onClick={() => handleClick()}
-      className="h-11 w-full rounded-full border border-white/15 bg-white/10 text-base font-medium text-white backdrop-blur-md transition-colors hover:bg-white/20 focus-visible:ring-white/30"
+      variant="outline"
+      className="h-12 w-full gap-2.5 text-base font-medium bg-background hover:bg-accent border-border hover:border-border/50"
       disabled={loading}
     >
       {loading ? (
