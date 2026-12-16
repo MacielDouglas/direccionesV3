@@ -15,7 +15,7 @@ export async function ProfileTile({ organizationSlug, personId }: ProfileTilePro
 
   return (
     <Link href={`/org/${organizationSlug}/user`} className="h-full">
-      <div className="h-full aspect-square flex flex-col justify-between gap-2 bg-card p-3 text-foreground transition-colors hover:bg-accent active:scale-[0.99]">
+      <div className="h-full aspect-square flex flex-col justify-between gap-2 bg-card p-3 text-foreground transition-[color,background-color,transform] duration-100 hover:bg-accent active:scale-[0.99]">
         <div className="flex flex-col items-center justify-center gap-2">
           <User className="size-8 text-brand" aria-hidden="true" />
           <span className="text-sm font-medium text-center truncate">{userName}</span>

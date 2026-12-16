@@ -26,7 +26,7 @@ export async function AllAddressesTile({
       href={`/org/${organizationSlug}/addresses`}
       className={`col-span-2 h-full ${className ?? ""}`}
     >
-      <div className="h-full aspect-[2/1] flex flex-col justify-between gap-3 bg-foreground p-3 text-background transition-colors hover:bg-foreground/90 active:scale-[0.99]">
+      <div className="h-full aspect-[2/1] flex flex-col justify-between gap-3 bg-foreground p-3 text-background transition-[color,background-color,transform] duration-100 hover:bg-foreground/90 active:scale-[0.99]">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="flex items-baseline gap-2">

@@ -69,7 +69,7 @@ export function MeetingSheetHeader({
           type="button"
           onClick={onClose}
           aria-label={closeLabel}
-          className="grid size-11 shrink-0 place-items-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="grid size-11 shrink-0 place-items-center rounded-full text-white/90 transition-[color,background-color,transform] hover:bg-white/15 hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <X className="size-5" aria-hidden="true" />
         </button>

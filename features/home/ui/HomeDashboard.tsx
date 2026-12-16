@@ -35,8 +35,9 @@ export async function HomeDashboard({
     <div className="mx-auto w-full max-w-[72rem] px-3 py-5 md:py-7">
       <h1 className="sr-only">{t.common.home}</h1>
 
-      {/* Grid 3 colunas - linhas de altura igual (1fr) com altura fixa no container */}
-      <div className="grid grid-cols-3 gap-2 sm:gap-2.5 gap-y-3 h-[600px] md:h-[700px] grid-auto-rows-[1fr]">
+      {/* Grid 3 colunas - linhas de altura igual (1fr) com altura fixa no container.
+          select-none: os tiles são controles (links), não conteúdo copiável (§8) */}
+      <div className="grid grid-cols-3 gap-2 sm:gap-2.5 gap-y-3 h-[600px] md:h-[700px] grid-auto-rows-[1fr] select-none [&_a]:[-webkit-touch-callout:none]">
         {/* Row 1: Cartões (2 cols) + Perfil (1 col) */}
         <Suspense fallback={<MyCardsTileSkeleton />}>
           <MyCardsTile

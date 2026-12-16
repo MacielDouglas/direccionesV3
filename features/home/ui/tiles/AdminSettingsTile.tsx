@@ -10,8 +10,8 @@ export async function AdminSettingsTile({ organizationSlug }: AdminSettingsTileP
   const t = await getServerDictionary();
 
   return (
-    <Link href={`/org/${organizationSlug}/admin/configuracoes`} className="h-full">
-      <div className="h-full aspect-square flex flex-col justify-between gap-2 bg-card p-3 text-foreground transition-colors hover:bg-accent active:scale-[0.99]">
+    <Link href={`/org/${organizationSlug}/admin`} className="h-full">
+      <div className="h-full aspect-square flex flex-col justify-between gap-2 bg-card p-3 text-foreground transition-[color,background-color,transform] duration-100 hover:bg-accent active:scale-[0.99]">
         <Settings className="size-8 text-brand" aria-hidden="true" />
         <span className="text-xs font-medium">{t.navigation.administration}</span>
       </div>

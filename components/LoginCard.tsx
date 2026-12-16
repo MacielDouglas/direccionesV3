@@ -37,7 +37,7 @@ export function LoginCard() {
 
         <Link
           href="/demo"
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-brand/30 px-4 text-sm font-medium text-brand-muted transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-brand/30 px-4 text-sm font-medium text-brand-muted transition-colors hover:bg-brand/10 hover:text-brand active:bg-brand/10 select-none [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <Sparkles className="size-4" aria-hidden="true" />
           {t.login.demoButton}

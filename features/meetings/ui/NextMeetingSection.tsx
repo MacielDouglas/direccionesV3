@@ -184,7 +184,7 @@ export function NextMeetingSection({
               <button
                 type="button"
                 disabled={dialogLoading}
-                className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-1.5 bg-meeting px-5 text-sm font-semibold text-white transition-colors hover:bg-meeting/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meeting disabled:opacity-50 disabled:cursor-wait"
+                className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-1.5 bg-meeting px-5 text-sm font-semibold text-white transition-colors hover:bg-meeting/90 active:bg-meeting/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meeting disabled:opacity-50 disabled:cursor-wait"
               >
                 {dialogLoading ? (
                   <>
@@ -341,7 +341,7 @@ export function NextMeetingSection({
                       <Link
                         href={`/org/${organizationSlug}/reunioes`}
                         onClick={() => setOpen(false)}
-                        className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 bg-meeting px-5 text-sm font-semibold text-white transition-colors hover:bg-meeting/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meeting"
+                        className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 bg-meeting px-5 text-sm font-semibold text-white transition-colors hover:bg-meeting/90 active:bg-meeting/80 select-none [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meeting"
                       >
                         {t.home.nextMeeting.viewDetails}
                         <ChevronRight className="size-4" aria-hidden="true" />

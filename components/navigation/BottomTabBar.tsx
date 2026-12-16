@@ -106,7 +106,7 @@ export function BottomTabBar({ orgSlug }: BottomTabBarProps) {
                 onClick={() => vibrate("light")}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-xl px-1 transition-colors",
+                  "flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-xl px-1 transition-colors active:bg-accent select-none [-webkit-touch-callout:none]",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
                   active
                     ? meeting

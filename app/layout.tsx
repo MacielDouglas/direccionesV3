@@ -70,6 +70,8 @@ export const viewport: Viewport = {
   // maximumScale: 1, // evita zoom involuntário em inputs no iOS
   // userScalable: false, // junto com maximumScale — padrão para app-like
   viewportFit: "cover", // safe area para notch/dynamic island
+  // Teclado no Android encolhe o layout viewport: 100dvh e UI fixa reagem a ele
+  interactiveWidget: "resizes-content",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#000000" },

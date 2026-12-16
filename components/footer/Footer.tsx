@@ -13,11 +13,29 @@ export default async function Footer({ organization }: FooterProps) {
   const t = await getServerDictionary();
 
   return (
+    // `.footer-fixed` (globals.css) aplica borda, fundo e a cor de hover dos
+    // links — os utilitários `hover:text-brand` seriam mortos (e falsos: 2.9:1).
     <footer
-      className="footer-fixed mt-auto w-full border-t border-white/10"
+      className="footer-fixed mt-auto w-full"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
-      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 md:pb-16">
+      {/* Mobile: linha compacta. O bloco completo ocupava ~40% da viewport
+          entre o conteúdo e a tab bar. Termos fica aqui porque /condition
+          não existe no drawer. */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 text-xs md:hidden">
+        <p className="truncate text-muted-foreground">
+          © {currentYear} {t.footer.copyright}
+        </p>
+        <Link
+          href="/condition"
+          className="inline-flex min-h-11 shrink-0 items-center text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        >
+          {t.footer.terms}
+        </Link>
+      </div>
+
+      {/* md+: rodapé completo (marca, navegação, copyright) */}
+      <div className="relative mx-auto hidden max-w-7xl px-4 py-10 sm:px-6 md:block lg:px-8 lg:py-12 md:pb-16">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           {/* Brand */}
           <div className="text-center lg:text-left">
@@ -41,7 +59,7 @@ export default async function Footer({ organization }: FooterProps) {
               <li>
                 <Link
                   href="/"
-                  className="text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   {t.common.appName}
                 </Link>
@@ -50,7 +68,7 @@ export default async function Footer({ organization }: FooterProps) {
                 <li>
                   <Link
                     href={`/org/${organization.slug}/user`}
-                    className="text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    className="text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   >
                     {t.footer.profile}
                   </Link>
@@ -59,7 +77,7 @@ export default async function Footer({ organization }: FooterProps) {
               <li>
                 <Link
                   href="/condition"
-                  className="text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   {t.footer.terms}
                 </Link>

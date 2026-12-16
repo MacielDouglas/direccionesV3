@@ -24,7 +24,7 @@ export async function AgendaTile({ organizationId, organizationSlug, className }
       href={`/org/${organizationSlug}/agenda`}
       className={`col-span-2 h-full ${className ?? ""}`}
     >
-      <div className="h-full aspect-[2/1] flex flex-col justify-between gap-3 border border-border bg-card p-3 transition-colors hover:bg-accent active:scale-[0.99]">
+      <div className="h-full aspect-[2/1] flex flex-col justify-between gap-3 border border-border bg-card p-3 transition-[color,background-color,transform] duration-100 hover:bg-accent active:scale-[0.99]">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             {hasEvents && nextEvent ? (

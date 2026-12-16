@@ -167,8 +167,11 @@
   @apply text-muted-foreground;
 }
 
-.footer-fixed a:hover {
-  color: var(--brand-muted);
+/* Hover só onde há hover de verdade — senão fica "grudado" após o toque (§1) */
+@media (hover: hover) and (pointer: fine) {
+  .footer-fixed a:hover {
+    color: var(--brand-muted);
+  }
 }
 
 @layer base {
@@ -183,6 +186,24 @@
     scroll-behavior: smooth;
     /* Âncora não esconde atrás do header sticky (4rem + safe-area) */
     scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px));
+    /* Sem flash cinza/azul no toque — o feedback é o :active de cada controle */
+    -webkit-tap-highlight-color: transparent;
+    /* Sem inflação de fonte no landscape (iOS) */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Controles respondem ao toque sem delay de duplo-tap-zoom (§5) */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Texto de CONTROLE não seleciona no long-press (§8); conteúdo segue selecionável */
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   body {

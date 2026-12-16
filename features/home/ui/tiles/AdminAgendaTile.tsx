@@ -11,7 +11,7 @@ export async function AdminAgendaTile({ organizationSlug }: AdminAgendaTileProps
 
   return (
     <Link href={`/org/${organizationSlug}/admin/agenda`} className="h-full">
-      <div className="h-full aspect-square flex flex-col justify-between gap-2 bg-card p-3 text-foreground transition-colors hover:bg-accent active:scale-[0.99]">
+      <div className="h-full aspect-square flex flex-col justify-between gap-2 bg-card p-3 text-foreground transition-[color,background-color,transform] duration-100 hover:bg-accent active:scale-[0.99]">
         <CalendarDays className="size-8 text-brand" aria-hidden="true" />
         <span className="text-xs font-medium">{t.agenda.title} Admin</span>
       </div>

@@ -48,7 +48,7 @@ export function LanguageSelector({
       >
         <SelectTrigger
           className={cn(
-            "min-w-[40px] h-10 bg-transparent border border-border",
+            "min-w-[40px] h-10 bg-transparent border border-border duration-100 active:scale-[0.98] active:bg-accent",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
             "data-[placeholder]:text-muted-foreground",
             className,

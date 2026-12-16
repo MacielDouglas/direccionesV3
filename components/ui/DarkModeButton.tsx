@@ -34,6 +34,7 @@ export default function DarkModeButton() {
     <Button
       variant="ghost"
       size="icon"
+      className="duration-100 active:scale-[0.98]"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? t.common.themeToLight : t.common.themeToDark}
     >

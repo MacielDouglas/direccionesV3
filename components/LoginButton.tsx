@@ -54,7 +54,7 @@ export default function LoginButton() {
     <Button
       onClick={() => handleClick()}
       variant="outline"
-      className="h-12 w-full gap-2.5 text-base font-medium bg-background hover:bg-accent border-border hover:border-border/50"
+      className="h-12 w-full gap-2.5 text-base font-medium bg-background hover:bg-accent border-border hover:border-border/50 duration-100 active:scale-[0.98]"
       disabled={loading}
     >
       {loading ? (

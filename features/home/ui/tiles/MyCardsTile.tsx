@@ -27,7 +27,7 @@ export async function MyCardsTile({
       href={`/org/${organizationSlug}/my-cards`}
       className={`col-span-2 h-full ${className ?? ""}`}
     >
-      <div className="h-full aspect-[2/1] flex flex-col justify-between gap-3 bg-brand p-3 text-brand-foreground transition-transform active:scale-[0.99]">
+      <div className="h-full aspect-[2/1] flex flex-col justify-between gap-3 bg-brand p-3 text-brand-foreground transition-[color,background-color,transform] duration-100 hover:bg-brand/90 active:scale-[0.99]">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="flex items-baseline gap-2">

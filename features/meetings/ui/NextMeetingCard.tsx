@@ -38,7 +38,7 @@ export async function NextMeetingCard({
             <p className="text-sm text-muted-foreground">{t.meetings.loadErrorDescription}</p>
             <Link
               href={`/org/${organizationSlug}/reunioes`}
-              className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-1.5 bg-meeting px-5 text-sm font-semibold text-white transition-colors hover:bg-meeting/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meeting"
+              className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-1.5 bg-meeting px-5 text-sm font-semibold text-white transition-colors hover:bg-meeting/90 active:bg-meeting/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meeting"
             >
               {t.home.nextMeeting.viewProgram}
             </Link>
@@ -64,7 +64,7 @@ export async function NextMeetingCard({
         </div>
         <Link
           href={`/org/${organizationSlug}/reunioes`}
-          className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-1.5 bg-meeting px-5 text-sm font-semibold text-white transition-colors hover:bg-meeting/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meeting"
+          className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-1.5 bg-meeting px-5 text-sm font-semibold text-white transition-colors hover:bg-meeting/90 active:bg-meeting/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meeting"
         >
           {t.home.nextMeeting.viewProgram}
         </Link>

@@ -86,7 +86,7 @@ tile:
 backgroundColor: "{colors.brand}"
 textColor: "{colors.brand-foreground}"
 rounded: "{rounded.none}"
-padding: "20px"
+padding: "12px"
 card-surface:
 backgroundColor: "{colors.surface-light}"
 rounded: "{rounded.none}"
@@ -154,17 +154,17 @@ O mundo empresta quatro coisas e só estas: **tipografia, paleta, densidade e um
 
 ### Hierarchy
 
-- **Display** (300, 3rem, 1.05, `tracking-tight`): título do login, saudação da home (`text-3xl sm:text-4xl font-light`).
+- **Display** (300, 3rem, 1.05, `tracking-tight`): título do login. A home não tem título visível — o `h1` é `sr-only` e o mosaico de tiles é o protagonista.
 - **Section** (300, 1.5rem): cabeçalhos de seção (`text-xl font-light`) — sem ícone, sem kicker.
 - **Body** (400, 1rem, 1.5): texto principal.
 - **Label** (600, 0.875rem): rótulos de campo e botões.
-- **Micro** (600, 0.75rem, caixa alta, `tracking-widest`): rótulos de tile e de campo (ex.: código de convite).
+- **Micro** (600, 0.75rem, caixa alta, `tracking-widest`): kickers de seção e rótulos de campo (ex.: código de convite). Rótulos de tile usam `text-xs font-medium`, sem caixa alta.
 - **Data** (600, `tabular-nums`): números de tile, horários de agenda.
 - **Mono** (400, 1rem): dados técnicos.
 
 ## Layout
 
-Mobile-first e **alinhado à esquerda** (colunas, não cartões centralizados): `max-w-md` para telas de ação (login, join, convite), `max-w-3xl` para painéis (home, admin), padding lateral `px-4`/`px-6`. Mosaico de tiles: `grid grid-cols-2 gap-2 sm:gap-3` com tile largo em `col-span-2`. Respeita `safe-area-insets` em elementos fixos.
+Mobile-first e **alinhado à esquerda** (colunas, não cartões centralizados): `max-w-md` para telas de ação (login, join, convite), `max-w-3xl` para painéis (home, admin), padding lateral `px-4`/`px-6`. Mosaico de tiles: `grid grid-cols-3 gap-2 gap-y-3` de altura fixa (`h-[600px] md:h-[700px]`, linhas `grid-auto-rows-[1fr]`) com tile largo em `col-span-2`. Respeita `safe-area-insets` em elementos fixos.
 
 Espaçamento: `gap-8`/`space-y-8` entre blocos; `p-4`/`p-5` dentro de tiles; mais espaço acima de um título do que abaixo dele.
 
@@ -196,11 +196,12 @@ Sistema **totalmente plano**.
 
 ### Tiles (movimento assinatura)
 
-- **Ação principal:** `bg-brand text-brand-foreground p-5`, rótulo micro em caixa alta, número gigante `text-6xl font-semibold tabular-nums`, chevron em `bg-brand-foreground/10`.
+- **Ação principal:** `bg-brand text-brand-foreground p-3`; número `text-4xl font-semibold tabular-nums` (Meus cartões) ou `text-3xl` (tile admin), rótulo `text-xs font-medium` no rodapé do tile, ícone `size-6`/`size-8` no topo.
 - **Invertido:** `bg-foreground text-background` — usado para ação secundária (novo endereço) e estados de sucesso.
 - **Neutro:** `bg-card text-foreground` com ícone `text-brand` — navegação (administração).
 - **Estado:** bloco `size-14 place-items-center` (laranja = ação, invertido = sucesso, `bg-destructive` = erro).
-- Altura mínima `min-h-32`; sem sombra, sem raio, `active:scale-[0.99]` como único feedback tátil.
+- Sem sombra, sem raio; pressão tátil `active:scale-[0.99]` com `transition-[color,background-color,transform] duration-100` (hover: `bg-accent` nos neutros, `bg-brand/90`/`bg-foreground/90` nos coloridos).
+- Grid de altura fixa (ver Layout): as linhas encolhem quando o admin abre a quinta linha — por isso os números são `text-4xl` e não `text-6xl`, e não há `min-h-32` por tile.
 
 ### Lists
 
@@ -213,6 +214,11 @@ Sistema **totalmente plano**.
 - **Focus:** `focus-visible:border-brand focus-visible:ring-brand/30 focus-visible:ring-[3px]`.
 - **OTP:** slots retangulares `border-input`, ativo com `border-ring` + ring.
 - **Error / Disabled:** `aria-invalid:border-destructive`; disabled com `opacity-50`.
+
+### Footer
+
+- **Mobile (`< md`):** linha compacta — copyright + link Termos (`/condition` não existe no drawer, então o link não pode sumir do celular).
+- **`md+`:** bloco completo (marca, navegação, copyright); `bg-card` + borda via `.footer-fixed` (`app/globals.css`), sem sombra. Hover dos links é `--brand-muted`, gated em `@media (hover: hover)`.
 
 ### Navigation (pendente de migração)
 
