@@ -58,9 +58,17 @@ export function LazyMapboxProvider({ children, className, center, zoom = 14 }: P
     );
   }
 
+  if (!token) {
+    return (
+      <div className={`h-full w-full ${className}`} role="alert">
+        <p className="p-4 text-center text-sm text-muted-foreground">{t.common.mapUnavailable}</p>
+      </div>
+    );
+  }
+
   return (
     <div className={`h-full w-full ${className}`}>
-      <MapboxProviderDynamic>{children}</MapboxProviderDynamic>
+      <MapboxProviderDynamic token={token}>{children}</MapboxProviderDynamic>
     </div>
   );
 }

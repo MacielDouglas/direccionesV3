@@ -6,9 +6,12 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
 
+  experimental: {
+    optimizePackageImports: ["lucide-react", "radix-ui", "@radix-ui/react-slot"],
+  },
+
   async headers() {
-    // CSP dinâmica com nonce é aplicada em proxy.ts (por request).
-    // Aqui ficam apenas headers estáticos de hardening.
+    // Headers de hardening (CSP é aplicado via middleware proxy.ts com HTMLRewriter)
     return [
       {
         source: "/:path*",
@@ -38,10 +41,6 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
       },
     ];
-  },
-
-  experimental: {
-    optimizePackageImports: ["lucide-react", "radix-ui", "@radix-ui/react-slot"],
   },
 
   images: {

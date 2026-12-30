@@ -39,6 +39,7 @@ export function CardGroupedMap({
   onSelectAddress,
 }: Props) {
   const { t } = useI18n();
+  const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
   const groupedAddresses = useMemo<GroupedAddress[]>(() => {
     return cards.flatMap((card, cardIndex) =>
       card.addresses
@@ -68,8 +69,16 @@ export function CardGroupedMap({
     );
   }
 
+  if (!token) {
+    return (
+      <div className="flex h-full w-full items-center justify-center rounded-xl border bg-muted text-sm text-muted-foreground">
+        {t.common.mapUnavailable}
+      </div>
+    );
+  }
+
   return (
-    <MapboxProviderDynamic>
+    <MapboxProviderDynamic token={token}>
       <CardGroupedLayer
         addresses={groupedAddresses}
         selectedCardId={selectedCardId}

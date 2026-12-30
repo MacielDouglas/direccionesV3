@@ -19,7 +19,12 @@ export function useMapInstance() {
   return useContext(MapContext);
 }
 
-export function MapboxProvider({ children }: { children: React.ReactNode }) {
+interface MapboxProviderProps {
+  children: React.ReactNode;
+  token: string;
+}
+
+export function MapboxProvider({ children, token }: MapboxProviderProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const { t } = useI18n();
@@ -32,6 +37,9 @@ export function MapboxProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!containerRef.current) return;
+
+    // Inicializa o pool com o token (idempotente)
+    mapPool.init(token);
 
     // ✅ Pega do pool em vez de criar novo
     const { map, isNew } = mapPool.acquire(containerRef.current);
@@ -58,7 +66,7 @@ export function MapboxProvider({ children }: { children: React.ReactNode }) {
       setState({ map: null, isLoaded: false });
       mapRef.current = null;
     };
-  }, []);
+  }, [token]);
 
   return (
     <MapContext.Provider value={state}>
