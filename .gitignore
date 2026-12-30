@@ -39,6 +39,9 @@ yarn-error.log*
 
 # opencode
 .opencode/
+.agents/
+.codex/
+skills-lock.json
 
 # arquivos temporários
 scratch-test.tsx
