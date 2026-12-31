@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { getSessionCookie } from "better-auth/cookies";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
@@ -39,13 +40,16 @@ function buildCsp(nonce: string): string {
 
 export function proxy(req: NextRequest): NextResponse {
   const nonce = Buffer.from(randomUUID()).toString("base64");
+  const csp = buildCsp(nonce);
 
   const requestHeaders = new Headers(req.headers);
+  // O Next.js extrai o nonce do header Content-Security-Policy DA REQUISIÇÃO
+  // para aplicá-lo automaticamente aos scripts que injeta no HTML. Sem ele,
+  // o CSP de produção (strict-dynamic) bloqueia todo o JS da página.
   requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("Content-Security-Policy", csp);
 
-  const hasSession =
-    req.cookies.has("better-auth.session_token") ||
-    req.cookies.has("__Secure-better-auth.session_token");
+  const hasSession = Boolean(getSessionCookie(req));
 
   let res: NextResponse;
   if (!hasSession) {
@@ -60,7 +64,7 @@ export function proxy(req: NextRequest): NextResponse {
     res = NextResponse.next({ request: { headers: requestHeaders } });
   }
 
-  res.headers.set("Content-Security-Policy", buildCsp(nonce));
+  res.headers.set("Content-Security-Policy", csp);
   return res;
 }
 
