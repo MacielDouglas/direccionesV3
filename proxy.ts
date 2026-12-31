@@ -3,16 +3,24 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 function buildCsp(nonce: string): string {
-  const scriptSrc =
-    process.env.NODE_ENV === "development"
-      ? // Dev (Turbopack) precisa de eval/inline para HMR
-        `script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:`
-      : `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`;
-  return [
+  const isDev = process.env.NODE_ENV === "development";
+  const scriptSrc = isDev
+    ? // Dev (Turbopack) precisa de eval/inline para HMR
+      `script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:`
+    : `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`;
+
+  // Em dev o HMR do Turbopack usa WebSocket no mesmo host (ws://localhost:3000).
+  // 'self' não cobre o esquema ws://, então liberamos ws:/wss: apenas em dev.
+  const connectSrc = isDev
+    ? "connect-src 'self' ws: wss: https://api.mapbox.com https://events.mapbox.com https://pub-20ea17ad5d694dbc94202efa1ea340ff.r2.dev https://*.r2.cloudflarestorage.com"
+    : "connect-src 'self' https://api.mapbox.com https://events.mapbox.com https://pub-20ea17ad5d694dbc94202efa1ea340ff.r2.dev https://*.r2.cloudflarestorage.com";
+
+  const directives = [
     "default-src 'self'",
     "img-src 'self' data: blob: https://pub-20ea17ad5d694dbc94202efa1ea340ff.r2.dev https://api.mapbox.com https://events.mapbox.com https://upload.wikimedia.org https://lh3.googleusercontent.com",
-    "connect-src 'self' https://api.mapbox.com https://events.mapbox.com https://pub-20ea17ad5d694dbc94202efa1ea340ff.r2.dev https://*.r2.cloudflarestorage.com",
-    "font-src 'self' data: https://fonts.gstatic.com",
+    connectSrc,
+    // Mapbox também carrega glifos/fontes de api.mapbox.com
+    "font-src 'self' data: https://fonts.gstatic.com https://api.mapbox.com https://*.mapbox.com",
     // Tailwind/Next injetam <style> inline — manter unsafe-inline só para style
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     scriptSrc,
@@ -21,8 +29,12 @@ function buildCsp(nonce: string): string {
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    "upgrade-insecure-requests",
-  ].join("; ");
+  ];
+
+  // Em dev o servidor é HTTP; forçar upgrade quebra recursos e o HMR local.
+  if (!isDev) directives.push("upgrade-insecure-requests");
+
+  return directives.join("; ");
 }
 
 export function proxy(req: NextRequest): NextResponse {
